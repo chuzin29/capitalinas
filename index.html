@@ -2,77 +2,104 @@
 <html lang="es" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Capitalinas BC · U16 Femenino</title>
-<meta name="description" content="Las jugadoras de Capitalinas BC U16 en la Liga de Desarrollo de FESABAL: tarjetas, estadísticas y mucho orgullo.">
-<meta name="theme-color" content="#071217">
+<meta name="description" content="Las jugadoras de Capitalinas BC U16 en la Liga de Desarrollo de FESABAL: tarjetas coleccionables, estadísticas y mucho orgullo.">
+<meta name="theme-color" content="#000000">
 <script>
 (function () {
+  var d = document.documentElement;
+  d.classList.add('js');
   try {
     var s = localStorage.getItem('cap.theme');
-    var dark = s ? s === 'dark' : true;
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var dark = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    d.setAttribute('data-theme', dark ? 'dark' : 'light');
   } catch (e) {}
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071217'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2322c3d6' stroke-width='5'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/style.css?v=1">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-<div class="announce"><div class="wrap announce-inner">
-  <p>Juventud · Pasión · Talento — hecho con cariño para las Capitalinas</p>
-  <a href="https://www.instagram.com/capitalinasbc/" target="_blank" rel="noopener">@capitalinasbc ↗</a>
-</div></div>
-
 <header class="topbar"><div class="topbar-inner">
-  <a class="brand" href="#inicio"><span class="brand-mark">C</span><span class="brand-text"><strong>Capitalinas BC</strong></span></a>
+  <a class="brand" href="#inicio" aria-label="Capitalinas BC, inicio"><span class="brand-mark">C</span><span class="brand-text">Capitalinas</span></a>
   <nav class="nav" aria-label="Navegación principal">
-    <a class="nav-link" href="#inicio">Inicio</a>
-    <a class="nav-link" href="#jugadoras">Jugadoras</a>
-    <a class="nav-link" href="#equipo">El equipo</a>
+    <a class="nav-link" href="#lideres">Líderes</a>
+    <a class="nav-link" href="#jugadoras">Tarjetas</a>
+    <a class="nav-link" href="#equipo">Equipo</a>
   </nav>
-  <button class="icon-btn" id="themeToggle" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">◐</button>
+  <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Cambiar tema">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+  </button>
 </div></header>
 
 <main id="main">
-  <section id="inicio" class="wrap hero">
-    <span class="eyebrow">U16 Femenino · Liga de Desarrollo FESABAL</span>
-    <h1>Ellas son <span class="gradient-text">Capitalinas</span></h1>
-    <p class="lead">Una tarjeta para cada jugadora, porque cada una es especial. Toca una tarjeta para ver sus estadísticas y la frase que le dejamos.</p>
-    <div class="stats">
-      <div><b id="statJug">0</b><span>jugadoras</span></div>
-      <div><b id="statPts">—</b><span>puntos del equipo · Clausura 2026</span></div>
-      <div><b>U16</b><span>categoría</span></div>
+  <section id="inicio" class="hero">
+    <div class="blobs" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+    <div class="wrap hero-in">
+      <span class="eyebrow rv">U16 Femenino · Liga de Desarrollo FESABAL</span>
+      <h1 class="rv" style="--d:.08s">Ellas son<br><span class="gradient-text">Capitalinas.</span></h1>
+      <p class="lead rv" style="--d:.16s">Una tarjeta coleccionable para cada jugadora, porque cada una es especial. Toca una tarjeta para verla de cerca.</p>
+      <div class="hero-actions rv" style="--d:.24s">
+        <span class="stretch" data-variant="primary" data-symbiote="130"><svg class="stretch-stage" aria-hidden="true"></svg><a class="stretch-btn" href="#jugadoras">Ver las tarjetas</a></span>
+        <a class="link-more" href="#lideres">Ver líderes <span aria-hidden="true">›</span></a>
+      </div>
+      <div class="hero-stage rv" style="--d:.32s"><div class="float"><article class="card hero-card" id="heroCard" tabindex="0"></article></div></div>
     </div>
-    <a class="btn" href="#jugadoras">Ver las tarjetas</a>
   </section>
 
-  <section id="jugadoras" class="wrap">
-    <span class="eyebrow">Colección 2026</span>
-    <h2>Las tarjetas</h2>
+  <div class="marquee" aria-hidden="true"><div class="marquee-in" id="marquee"></div></div>
+
+  <section class="wrap numbers" aria-label="Números del equipo">
+    <div class="num-tile rv"><b id="nJug">0</b><span>jugadoras</span></div>
+    <div class="num-tile rv" style="--d:.08s"><b id="nPts">0</b><span>puntos del equipo</span></div>
+    <div class="num-tile rv" style="--d:.16s"><b>U16</b><span>categoría</span></div>
+  </section>
+
+  <section id="lideres" class="wrap block">
+    <span class="eyebrow rv" id="temp1">Clausura 2026</span>
+    <h2 class="rv">Las que mandan en la cancha.</h2>
+    <div class="bento" id="bento"></div>
+  </section>
+
+  <section id="jugadoras" class="wrap block">
+    <span class="eyebrow rv">Colección</span>
+    <h2 class="rv">Las tarjetas.</h2>
+    <p class="lead rv">Toca una tarjeta para abrirla. Dentro, tócala otra vez para ver sus estadísticas.</p>
     <div class="cards" id="cards"></div>
   </section>
 
-  <section id="equipo" class="wrap about">
-    <span class="eyebrow">El equipo</span>
-    <h2>Juventud, pasión y talento</h2>
-    <p class="lead">Capitalinas Basketball Club es un equipo de baloncesto femenino de El Salvador. Esta página es un regalo para sus jugadoras: un recuerdo de lo que juegan, lo que entrenan y lo que sueñan.</p>
-    <p class="muted small">Las estadísticas se toman de la página oficial de FESABAL. Esta página no es oficial de FESABAL ni del club.</p>
+  <section id="equipo" class="wrap block about">
+    <span class="eyebrow rv">El equipo</span>
+    <h2 class="rv">Juventud, pasión y talento.</h2>
+    <p class="lead rv">Capitalinas Basketball Club es un equipo de baloncesto femenino de El Salvador. Esta página es un regalo para sus jugadoras: un recuerdo de lo que juegan, lo que entrenan y lo que sueñan.</p>
+    <p class="muted small rv">Las estadísticas son de la página oficial de FESABAL (LDU16F Clausura 2026). Esta página no es oficial de FESABAL ni del club.</p>
   </section>
 </main>
 
 <footer class="footer"><div class="wrap">
-  <p>Hecha con cariño para Capitalinas BC · <a href="https://www.instagram.com/capitalinasbc/" target="_blank" rel="noopener">Instagram</a></p>
+  <p>Hecha con cariño para Capitalinas BC · <a href="https://www.instagram.com/capitalinasbc/" target="_blank" rel="noopener">@capitalinasbc</a></p>
   <p class="muted small">Diseño basado en el proyecto 67, con los colores del club. Creada con ayuda de Claude.</p>
 </div></footer>
 
-<script src="assets/js/jugadoras.js?v=3"></script>
-<script src="assets/js/app.js?v=3"></script>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Tarjeta de jugadora">
+  <button class="lb-x" id="lbClose" type="button" aria-label="Cerrar">✕</button>
+  <div class="lb-stage"><article class="card lb-card" id="lbCard" tabindex="0"></article></div>
+  <div class="lb-bar">
+    <button class="lb-nav" id="lbPrev" type="button" aria-label="Anterior">‹</button>
+    <span class="lb-hint">Toca la tarjeta para voltearla</span>
+    <button class="lb-nav" id="lbNext" type="button" aria-label="Siguiente">›</button>
+  </div>
+</div>
+
+<script src="assets/js/symbiote.js?v=1"></script>
+<script src="assets/js/jugadoras.js?v=4"></script>
+<script src="assets/js/app.js?v=4"></script>
 </body>
 </html>
