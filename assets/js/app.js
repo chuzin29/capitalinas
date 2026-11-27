@@ -42,10 +42,10 @@
   var STATS = [["pj", "PJ"], ["ppp", "PPJ"], ["rpp", "RPJ"], ["app", "APJ"], ["rop", "ROB"], ["tl", "TL%"]];
   function inner(j) {
     var full = j.accion && j.modo !== "foto", nm = j.nombre + " " + j.apellido;
-    var cut = j.modo === "foto" ? '<img class="cut photo" src="' + esc(j.accion) + '" alt="' + esc(nm) + '" loading="lazy" draggable="false">'
+    var cut = j.modo === "foto" ? '<img class="cut photo" style="object-position:'+(j.enc||"40% 0%")+'" src="' + esc(j.accion) + '" alt="' + esc(nm) + '" loading="lazy" draggable="false">'
       : j.foto ? '<img class="cut ' + (full ? "full" : "bust") + '" src="' + esc(j.foto) + '" alt="' + esc(nm) + '" loading="lazy" draggable="false">'
       : '<div class="mono" aria-hidden="true">' + esc(j.nombre.charAt(0) + j.apellido.charAt(0)) + "</div>";
-    var ghost = j.accion || j.foto;
+    var ghost = j.modo === "foto" ? null : (j.accion || j.foto);
     var ghostImg = ghost ? '<img class="ghost-ph' + (j.accion ? "" : " bust") + '" src="' + esc(ghost) + '" alt="" loading="lazy" draggable="false">' : "";
     var fs = Math.min(15.5, 46 / (j.apellido.length * 0.47)).toFixed(1);
     var rol = j.rol || "Capitalina", ap = esc(j.apellido.toUpperCase());
@@ -121,8 +121,8 @@
       var c = e.target.closest(".card"); if (!c || !host.contains(c)) return;
       if (e.pointerType === "touch" && !down) return;
       var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      c.style.setProperty("--rx", ((0.5 - y) * 16).toFixed(1) + "deg");
-      c.style.setProperty("--ry", ((x - 0.5) * 16).toFixed(1) + "deg");
+      c.style.setProperty("--rx", ((0.5 - y) * 26).toFixed(1) + "deg");
+      c.style.setProperty("--ry", ((x - 0.5) * 30).toFixed(1) + "deg");
       c.style.setProperty("--px", ((x - 0.5) * 2).toFixed(2)); c.style.setProperty("--py", ((y - 0.5) * 2).toFixed(2));
       c.style.setProperty("--mx", (x * 100).toFixed(0) + "%"); c.style.setProperty("--my", (y * 100).toFixed(0) + "%");
       c.classList.add("touch-on");
@@ -137,6 +137,19 @@
     host.addEventListener("pointerup", reset); host.addEventListener("pointercancel", reset); host.addEventListener("pointerleave", reset);
   }
   tilt(document.querySelector("main")); tilt($("#lb"));
+  var lastPtr = 0;
+  if (!reduce) addEventListener("pointermove", function (e) {
+    if (e.pointerType === "touch") return;
+    [$("#heroCard"), $("#lbCard")].forEach(function (c) {
+      if (!c || e.target.closest(".card") === c) return;
+      var r = c.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight || c.closest("[hidden]")) return;
+      var x = Math.max(-0.5, Math.min(1.5, (e.clientX - r.left) / r.width)), y = Math.max(-0.5, Math.min(1.5, (e.clientY - r.top) / r.height));
+      c.style.setProperty("--rx", ((0.5 - y) * 26).toFixed(1) + "deg"); c.style.setProperty("--ry", ((x - 0.5) * 30).toFixed(1) + "deg");
+      c.style.setProperty("--px", ((x - 0.5) * 2).toFixed(2)); c.style.setProperty("--py", ((y - 0.5) * 2).toFixed(2));
+      c.style.setProperty("--mx", (x * 100).toFixed(0) + "%"); c.style.setProperty("--my", (y * 100).toFixed(0) + "%");
+      c.classList.add("touch-on"); lastPtr = Date.now();
+    });
+  }, { passive: true });
 
   /* ---------- Visor ---------- */
   var lb = $("#lb"), lbc = $("#lbCard"), cur = 0, opener = null;
@@ -193,19 +206,29 @@
   }
   /* Movimiento 3D automático (y con el giroscopio del teléfono) en la portada y el visor */
   var gyro = null;
-  if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== "function" && matchMedia("(pointer: coarse)").matches) {
-    addEventListener("deviceorientation", function (e) { if (e.gamma != null) gyro = { a: Math.max(-1, Math.min(1, e.gamma / 28)), b: Math.max(-1, Math.min(1, (e.beta - 50) / 28)) }; }, true);
+  function startGyro() {
+    addEventListener("deviceorientation", function (e) { if (e.gamma != null) gyro = { a: Math.max(-1, Math.min(1, e.gamma / 22)), b: Math.max(-1, Math.min(1, (e.beta - 50) / 22)) }; }, true);
+  }
+  if (window.DeviceOrientationEvent && matchMedia("(pointer: coarse)").matches) {
+    if (typeof DeviceOrientationEvent.requestPermission === "function") {
+      var asked = false;
+      document.addEventListener("click", function () {
+        if (asked) return; asked = true;
+        DeviceOrientationEvent.requestPermission().then(function (r) { if (r === "granted") startGyro(); }).catch(function () {});
+      }, { once: false });
+    } else startGyro();
   }
   if (!reduce) {
-    var idleCards = [$("#heroCard"), lbc];
     (function loop(t) {
-      idleCards.forEach(function (c) {
-        if (!c || c.classList.contains("touch-on")) return;
+      var cs = [].slice.call(document.querySelectorAll(".card")).filter(function (c) { return !c.closest("[hidden]"); });
+      cs.forEach(function (c) {
+        if (c.classList.contains("touch-on") && (!gyro || c.matches(":active"))) { if (Date.now() - lastPtr > 1500 && !c.matches(":hover")) c.classList.remove("touch-on"); else return; }
         var r = c.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
-        var a = gyro ? gyro.a : Math.sin(t / 1500) * 0.85, b = gyro ? gyro.b : Math.cos(t / 2100) * 0.6;
-        c.style.setProperty("--ry", (a * 12).toFixed(2) + "deg"); c.style.setProperty("--rx", (-b * 8).toFixed(2) + "deg");
-        c.style.setProperty("--px", a.toFixed(3)); c.style.setProperty("--py", b.toFixed(3));
-        c.style.setProperty("--mx", (50 + a * 34).toFixed(0) + "%"); c.style.setProperty("--my", (45 + b * 34).toFixed(0) + "%");
+        var ph = (c.dataset.i | 0) * 0.9;
+        var a = gyro ? gyro.a : Math.sin(t / 1500 + ph) * 0.85, bb = gyro ? gyro.b : Math.cos(t / 2100 + ph) * 0.6;
+        c.style.setProperty("--ry", (a * 22).toFixed(2) + "deg"); c.style.setProperty("--rx", (-bb * 16).toFixed(2) + "deg");
+        c.style.setProperty("--px", a.toFixed(3)); c.style.setProperty("--py", bb.toFixed(3));
+        c.style.setProperty("--mx", (50 + a * 34).toFixed(0) + "%"); c.style.setProperty("--my", (45 + bb * 34).toFixed(0) + "%");
       });
       requestAnimationFrame(loop);
     })(0);

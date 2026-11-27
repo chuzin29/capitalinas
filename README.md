@@ -16,6 +16,10 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 27/11/2026 (tarde) · Fotos completas y 3D más fuerte (Brandon, con Claude)
+- Los recortes se veían mal: ahora las fotos de acción se encuadran completas en la tarjeta (con degradado), sin recorte automático.
+- 3D más marcado: inclinación hasta ±30°, respuesta inmediata, el puntero mueve la portada y el visor desde cualquier parte; el giroscopio mueve todas las tarjetas (en iPhone pide permiso al primer toque).
+
 ### 27/11/2026 · Tarjetas estilo póster con efecto 3D (Brandon, con Claude)
 - Tarjetas rediseñadas como el póster del club: jugadora recortada, copia en gris al fondo, trazos turquesa, nombre en cursiva, apellido metálico y número con extrusión 3D, logo real (`assets/logo.png`).
 - Efecto 3D por capas (paralaje): al mover el mouse o el dedo cada capa se desplaza distinto; en teléfono también responde al giroscopio y la portada/visor se mueven solos.
