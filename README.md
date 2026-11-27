@@ -16,6 +16,13 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 27/11/2026 · Tarjetas estilo póster con efecto 3D (Brandon, con Claude)
+- Tarjetas rediseñadas como el póster del club: jugadora recortada, copia en gris al fondo, trazos turquesa, nombre en cursiva, apellido metálico y número con extrusión 3D, logo real (`assets/logo.png`).
+- Efecto 3D por capas (paralaje): al mover el mouse o el dedo cada capa se desplaza distinto; en teléfono también responde al giroscopio y la portada/visor se mueven solos.
+- Corregido el brillo que blanqueaba la tarjeta en el visor (ahora mezcla suave `soft-light`).
+- Fotos de acción de Camila, Emily, Fiorella, Fátima, Iris y Valeria; las demás recortadas de la foto del equipo (`assets/fotos/`).
+- Camila marcada como «Capitana» (según el póster del club). Pendiente: confirmar roles de las demás y posiciones; fotos originales de Daniela, Kenia y Melody.
+
 ### 26/11/2026 (noche) · Rediseño tipo Apple, fotos y tarjetas Upper Deck (Brandon, con Claude)
 - Diseño más limpio (vidrio esmerilado, tipografía grande, revelado al hacer scroll, manchas animadas, cinta de nombres, números que cuentan, tarjetas de líderes).
 - Tarjetas con marco blanco, barra lateral «CAPITALINAS» y barra de nombre; inclinación 3D con brillo (ratón y dedo), brillo ligado al scroll y visor a pantalla completa (voltear, flechas, deslizar).

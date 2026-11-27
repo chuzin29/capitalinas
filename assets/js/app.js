@@ -36,21 +36,31 @@
   addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
   /* ---------- Tarjeta ---------- */
-  var LOGO = '<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#03171c" stroke="#2fd6e8" stroke-width="3"/><circle cx="20" cy="20" r="11" fill="none" stroke="#2fd6e8" stroke-width="2.2"/><path d="M20 9v22M9 20h22" stroke="#2fd6e8" stroke-width="1.2" opacity=".6"/><text x="20" y="25" text-anchor="middle" font-family="Inter,Arial" font-weight="900" font-size="14" fill="#fff">C</text></svg>';
+  var LOGO = '<img class="logo-tl" src="assets/logo.png" alt="" draggable="false">';
+  var STRK = '<svg class="strk" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fe0f0"/><stop offset="1" stop-color="#0b6a78"/></linearGradient></defs><g filter="url(#rough)" fill="url(#tg)"><path d="M0 0H42L27 8L36 11L0 40Z"/><path d="M0 4L20 0L10 12L18 15L0 28Z" opacity=".6"/><path d="M0 68L7 76L3 90L12 101L0 120Z"/><path d="M0 96L5 100L0 108Z" opacity=".7"/><path d="M100 104L100 140H58L82 131L74 126Z"/><path d="M100 120L88 140H70L95 128Z" opacity=".6"/><path d="M100 60L94 70L100 86Z" opacity=".5"/></g></svg>';
+  var CROWN = '<svg viewBox="0 0 24 16" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2 14h20M3 14L2 5l5 4 5-7 5 7 5-4-1 9Z"/></svg>';
   var STATS = [["pj", "PJ"], ["ppp", "PPJ"], ["rpp", "RPJ"], ["app", "APJ"], ["rop", "ROB"], ["tl", "TL%"]];
   function inner(j) {
-    var stage = j.foto ? '<img src="' + esc(j.foto) + '" alt="' + esc(j.nombre + " " + j.apellido) + '" loading="lazy" draggable="false">'
+    var full = j.accion && j.modo !== "foto", nm = j.nombre + " " + j.apellido;
+    var cut = j.modo === "foto" ? '<img class="cut photo" src="' + esc(j.accion) + '" alt="' + esc(nm) + '" loading="lazy" draggable="false">'
+      : j.foto ? '<img class="cut ' + (full ? "full" : "bust") + '" src="' + esc(j.foto) + '" alt="' + esc(nm) + '" loading="lazy" draggable="false">'
       : '<div class="mono" aria-hidden="true">' + esc(j.nombre.charAt(0) + j.apellido.charAt(0)) + "</div>";
+    var ghost = j.accion || j.foto;
+    var ghostImg = ghost ? '<img class="ghost-ph' + (j.accion ? "" : " bust") + '" src="' + esc(ghost) + '" alt="" loading="lazy" draggable="false">' : "";
+    var fs = Math.min(15.5, 46 / (j.apellido.length * 0.47)).toFixed(1);
+    var rol = j.rol || "Capitalina", ap = esc(j.apellido.toUpperCase());
     var st = STATS.map(function (s) { return "<div><b>" + v(j.stats[s[0]]) + "</b><span>" + s[1] + "</span></div>"; }).join("");
-    var side = '<div class="side"><span>CAPITALINAS</span></div>';
+    var num = j.numero == null ? "" : '<span class="x3d bign" data-t="#' + esc(j.numero) + '">#' + esc(j.numero) + "</span>";
     return '<div class="card-in">' +
-      '<div class="face front"><div class="art">' + side +
-        '<div class="stage">' + (j.numero == null ? "" : '<div class="ghost">' + esc(j.numero) + "</div>") + stage + (j.numero == null ? "" : '<div class="num-badge">#' + esc(j.numero) + "</div>") + "</div>" +
-        '<div class="namebar">' + LOGO + '<div class="nm"><small>' + esc(j.nombre) + "</small><strong>" + esc(j.apellido) + "</strong></div>" + (j.numero == null ? "" : '<div class="badge">' + esc(j.numero) + "</div>") + "</div>" +
-        '<div class="foil"></div></div></div>' +
-      '<div class="face back"><div class="art">' + side +
-        '<div class="bk"><small>' + esc(E.temporada) + '</small><h3>' + esc(j.nombre) + "<br>" + esc(j.apellido) + '</h3><div class="sg">' + st + '</div><p class="quote">“' + esc(j.frase) + '”</p></div>' +
-        '<div class="foil"></div></div></div>' +
+      '<div class="face front">' + ghostImg + STRK + '<div class="shade"></div>' + cut + LOGO +
+        '<div class="tr">CAPITALINAS</div>' +
+        '<div class="txt"><span class="fn">' + esc(j.nombre) + '</span><span class="x3d ln" data-t="' + ap + '" style="font-size:' + fs + 'cqw">' + ap + "</span>" + num + "</div>" +
+        '<div class="role"><i></i>' + (rol === "Capitana" ? CROWN : "") + "<b>" + esc(rol) + "</b><i></i></div>" +
+        '<div class="bl">CAPITALINAS<br><small>BASKETBALL CLUB</small></div><div class="br">Juntas Somos Más</div>' +
+        '<div class="foil"></div></div>' +
+      '<div class="face back">' + ghostImg + STRK + '<div class="shade"></div>' +
+        '<div class="bk"><img class="logo-s" src="assets/logo.png" alt="" draggable="false"><small>' + esc(E.temporada) + '</small><span class="fn">' + esc(j.nombre) + '</span><span class="x3d ln" data-t="' + ap + '">' + ap + '</span>' +
+        '<div class="sg">' + st + '</div><p class="quote">“' + esc(j.frase) + '”</p></div><div class="foil"></div></div>' +
       "</div>";
   }
   function mount(el, j, i) { el.dataset.i = i; el.setAttribute("aria-label", "Tarjeta de " + j.nombre + " " + j.apellido); el.innerHTML = inner(j); }
@@ -113,12 +123,13 @@
       var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       c.style.setProperty("--rx", ((0.5 - y) * 16).toFixed(1) + "deg");
       c.style.setProperty("--ry", ((x - 0.5) * 16).toFixed(1) + "deg");
+      c.style.setProperty("--px", ((x - 0.5) * 2).toFixed(2)); c.style.setProperty("--py", ((y - 0.5) * 2).toFixed(2));
       c.style.setProperty("--mx", (x * 100).toFixed(0) + "%"); c.style.setProperty("--my", (y * 100).toFixed(0) + "%");
       c.classList.add("touch-on");
     }
     function reset(e) {
       down = false;
-      host.querySelectorAll(".card").forEach(function (c) { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); c.classList.remove("touch-on"); });
+      host.querySelectorAll(".card").forEach(function (c) { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); c.style.setProperty("--px", 0); c.style.setProperty("--py", 0); c.classList.remove("touch-on"); });
     }
     if (reduce) return;
     host.addEventListener("pointerdown", function (e) { if (e.pointerType === "touch") down = true; move(e); });
@@ -179,6 +190,25 @@
       var x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
       bl.forEach(function (b, k) { b.style.translate = (x * (k + 1) * -26) + "px " + (y * (k + 1) * -26) + "px"; });
     }, { passive: true });
+  }
+  /* Movimiento 3D automático (y con el giroscopio del teléfono) en la portada y el visor */
+  var gyro = null;
+  if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== "function" && matchMedia("(pointer: coarse)").matches) {
+    addEventListener("deviceorientation", function (e) { if (e.gamma != null) gyro = { a: Math.max(-1, Math.min(1, e.gamma / 28)), b: Math.max(-1, Math.min(1, (e.beta - 50) / 28)) }; }, true);
+  }
+  if (!reduce) {
+    var idleCards = [$("#heroCard"), lbc];
+    (function loop(t) {
+      idleCards.forEach(function (c) {
+        if (!c || c.classList.contains("touch-on")) return;
+        var r = c.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
+        var a = gyro ? gyro.a : Math.sin(t / 1500) * 0.85, b = gyro ? gyro.b : Math.cos(t / 2100) * 0.6;
+        c.style.setProperty("--ry", (a * 12).toFixed(2) + "deg"); c.style.setProperty("--rx", (-b * 8).toFixed(2) + "deg");
+        c.style.setProperty("--px", a.toFixed(3)); c.style.setProperty("--py", b.toFixed(3));
+        c.style.setProperty("--mx", (50 + a * 34).toFixed(0) + "%"); c.style.setProperty("--my", (45 + b * 34).toFixed(0) + "%");
+      });
+      requestAnimationFrame(loop);
+    })(0);
   }
   onScroll();
 })();
