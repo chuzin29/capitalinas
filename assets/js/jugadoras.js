@@ -1,5 +1,5 @@
 /* Datos de las jugadoras. Edita SOLO este archivo.
-   - Roster tomado de FESABAL. Deja una estadística en null si aún no la tienes: se mostrará "—".
+   - Datos de FESABAL, LDU16F Clausura 2026 (PPJ puntos, RPJ rebotes, APJ asistencias, ROB robadas por juego, TL% tiros libres). Deja una estadística en null si aún no la tienes: se mostrará "—".
    - foto: ruta a una imagen en assets/fotos/ (ej. "assets/fotos/maria.jpg"). Usa fotos con permiso de la jugadora y sus padres.
    - Estadísticas: toma los datos oficiales de la página de FESABAL (Liga de Desarrollo, U16 femenino). */
 window.EQUIPO = {
@@ -7,35 +7,35 @@ window.EQUIPO = {
   lema: "Juventud · Pasión · Talento",
   categoria: "U16 Femenino · Liga de Desarrollo FESABAL",
   instagram: "https://www.instagram.com/capitalinasbc/",
-  temporada: "2026"
+  temporada: "Clausura 2026"
 };
 
 window.JUGADORAS = [
   { nombre: "Camila", apellido: "Espinoza", numero: 4, posicion: "Jugadora", foto: "",
-    frase: "Escribe aquí una frase corta y bonita para ella.",
-    stats: { pj: null, ppp: null, rpp: null, app: null, rop: null, tl: null } },
-  { nombre: "Daniela", apellido: "Campos", numero: 7, posicion: "Jugadora", foto: "",
-    frase: "Escribe aquí una frase corta y bonita para ella.",
-    stats: { pj: null, ppp: null, rpp: null, app: null, rop: null, tl: null } },
-  { nombre: "Emily", apellido: "Mata", numero: null, posicion: "Jugadora", foto: "",
-    frase: "Escribe aquí una frase corta y bonita para ella.",
-    stats: { pj: null, ppp: null, rpp: null, app: null, rop: null, tl: null } },
-  { nombre: "Fátima", apellido: "Martínez", numero: null, posicion: "Jugadora", foto: "",
-    frase: "Escribe aquí una frase corta y bonita para ella.",
-    stats: { pj: null, ppp: null, rpp: null, app: null, rop: null, tl: null } },
-  { nombre: "Fiorella", apellido: "Paredes", numero: 9, posicion: "Jugadora", foto: "",
-    frase: "Escribe aquí una frase corta y bonita para ella.",
-    stats: { pj: null, ppp: null, rpp: null, app: null, rop: null, tl: null } },
-  { nombre: "Iris", apellido: "Morán", numero: null, posicion: "Jugadora", foto: "",
-    frase: "Escribe aquí una frase corta y bonita para ella.",
-    stats: { pj: null, ppp: null, rpp: null, app: null, rop: null, tl: null } },
-  { nombre: "Kenia", apellido: "Coreas", numero: null, posicion: "Jugadora", foto: "",
-    frase: "Escribe aquí una frase corta y bonita para ella.",
-    stats: { pj: null, ppp: null, rpp: null, app: null, rop: null, tl: null } },
-  { nombre: "Melody", apellido: "Vanegas", numero: null, posicion: "Jugadora", foto: "",
-    frase: "Escribe aquí una frase corta y bonita para ella.",
-    stats: { pj: null, ppp: null, rpp: null, app: null, rop: null, tl: null } },
-  { nombre: "Valeria", apellido: "Pérez", numero: null, posicion: "Jugadora", foto: "",
-    frase: "Escribe aquí una frase corta y bonita para ella.",
-    stats: { pj: null, ppp: null, rpp: null, app: null, rop: null, tl: null } }
+    frase: "Líder en asistencias del equipo: 4 por juego. Siempre ve a sus compañeras.",
+    stats: { pj: 6, pts: 53, ppp: 8.83, rpp: 3.83, app: 4, rop: 3.33, tl: 41.18 } },
+  { nombre: "Daniela", apellido: "Campos", numero: 23, posicion: "Jugadora", foto: "",
+    frase: "Su entrega en cada juego se siente en toda la cancha.",
+    stats: { pj: 6, pts: 30, ppp: 5, rpp: 1.33, app: 2, rop: 1.83, tl: 25 } },
+  { nombre: "Emily", apellido: "Mata", numero: 2, posicion: "Jugadora", foto: "",
+    frase: "100% en tiros libres este Clausura. Pura puntería.",
+    stats: { pj: 6, pts: 14, ppp: 2.33, rpp: 0.67, app: 0.67, rop: 0.67, tl: 100 } },
+  { nombre: "Fátima", apellido: "Martínez", numero: 11, posicion: "Jugadora", foto: "",
+    frase: "Más de 10 puntos por juego. ¡Qué manera de anotar!",
+    stats: { pj: 5, pts: 51, ppp: 10.2, rpp: 4.2, app: 1.6, rop: 3, tl: 62.5 } },
+  { nombre: "Fiorella", apellido: "Paredes", numero: 77, posicion: "Jugadora", foto: "",
+    frase: "Máxima anotadora del equipo: 10.67 puntos por juego.",
+    stats: { pj: 6, pts: 64, ppp: 10.67, rpp: 4.33, app: 3.83, rop: 3.83, tl: 37.5 } },
+  { nombre: "Iris", apellido: "Morán", numero: 30, posicion: "Jugadora", foto: "",
+    frase: "100% en tiros libres y 3.17 rebotes por juego. ¡Pura garra!",
+    stats: { pj: 6, pts: 30, ppp: 5, rpp: 3.17, app: 0.67, rop: 0.5, tl: 100 } },
+  { nombre: "Kenia", apellido: "Coreas", numero: 34, posicion: "Jugadora", foto: "",
+    frase: "Cada juego es un paso más. Su camino apenas empieza.",
+    stats: { pj: 6, pts: 5, ppp: 0.83, rpp: 1.33, app: 0, rop: 0, tl: 16.67 } },
+  { nombre: "Melody", apellido: "Vanegas", numero: 7, posicion: "Jugadora", foto: "",
+    frase: "Reina de los rebotes: 6 por juego.",
+    stats: { pj: 6, pts: 49, ppp: 8.17, rpp: 6, app: 0.67, rop: 1.67, tl: 37.5 } },
+  { nombre: "Valeria", apellido: "Pérez", numero: 10, posicion: "Jugadora", foto: "",
+    frase: "3.5 robadas por juego: nada se le escapa.",
+    stats: { pj: 6, pts: 22, ppp: 3.67, rpp: 3.5, app: 1.17, rop: 3.5, tl: 42.86 } }
 ];

@@ -4,7 +4,7 @@ Página con tarjetas tipo NBA para las jugadoras de Capitalinas BC (Liga de Desa
 
 ## Cómo llenar las tarjetas
 
-Edita solo `assets/js/jugadoras.js`: nombre, número, posición, frase, estadísticas (PJ, PPP, RPP, APP, ROP, TL%) y `foto` (imagen en `assets/fotos/`). Lo que quede en `null` se muestra como «—». Los nombres son del roster de FESABAL; faltan posiciones, números, estadísticas y frases.
+Edita solo `assets/js/jugadoras.js`: nombre, número, posición, frase, estadísticas (PJ, PPP, RPP, APP, ROP, TL%) y `foto` (imagen en `assets/fotos/`). Lo que quede en `null` se muestra como «—». Los nombres son del roster de FESABAL; estadísticas del LDU16F Clausura 2026 de FESABAL. Faltan posiciones y fotos.
 
 Fotos: usa solo imágenes con permiso de la jugadora y de sus padres o tutoras.
 

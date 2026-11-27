@@ -22,11 +22,11 @@
   /* Resumen del equipo */
   var tot = function (k) { return J.reduce(function (a, j) { return a + (j.stats[k] || 0); }, 0); };
   $("#statJug").textContent = J.length;
-  var anyPts = J.some(function (j) { return j.stats.ppp != null; });
-  $("#statPts").textContent = anyPts ? tot("ppp").toFixed(1) : "—";
+  var anyPts = J.some(function (j) { return j.stats.pts != null; });
+  $("#statPts").textContent = anyPts ? tot("pts") : "—";
 
   /* Tarjetas */
-  var STATS = [["pj", "PJ"], ["ppp", "PPP"], ["rpp", "RPP"], ["app", "APP"], ["rop", "ROP"], ["tl", "TL%"]];
+  var STATS = [["pj", "PJ"], ["ppp", "PPJ"], ["rpp", "RPJ"], ["app", "APJ"], ["rop", "ROB"], ["tl", "TL%"]];
   var grid = $("#cards");
   grid.innerHTML = J.map(function (j, i) {
     var foto = j.foto ? '<img src="' + esc(j.foto) + '" alt="' + esc(j.nombre + " " + j.apellido) + '" loading="lazy">'
@@ -41,7 +41,7 @@
         '<div class="shine"></div><span class="hint">Toca para voltear</span>' +
       "</div>" +
       '<div class="face back">' +
-        "<small>Temporada " + esc(E.temporada) + "</small><h3>" + esc(j.nombre) + " " + esc(j.apellido) + "</h3>" +
+        "<small>" + esc(E.temporada) + "</small><h3>" + esc(j.nombre) + " " + esc(j.apellido) + "</h3>" +
         '<div class="stats-grid">' + st + "</div>" +
         '<p class="quote">“' + esc(j.frase) + "”</p>" +
         '<div class="shine"></div>' +
