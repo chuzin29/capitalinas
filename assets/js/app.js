@@ -35,7 +35,7 @@
     return '<article class="card" tabindex="0" data-i="' + i + '" aria-label="Tarjeta de ' + esc(j.nombre + " " + j.apellido) + '">' +
       '<div class="card-in">' +
       '<div class="face front">' +
-        '<div class="num">#' + esc(j.numero) + "</div>" +
+        (j.numero == null ? "" : '<div class="num">#' + esc(j.numero) + "</div>") +
         '<div class="photo">' + foto + "</div>" +
         '<div class="info"><small>' + esc(j.posicion) + "</small><h3>" + esc(j.nombre) + " <strong>" + esc(j.apellido) + "</strong></h3></div>" +
         '<div class="shine"></div><span class="hint">Toca para voltear</span>' +
