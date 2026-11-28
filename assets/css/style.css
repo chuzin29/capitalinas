@@ -192,8 +192,8 @@ html[data-theme="dark"] .stretch { --sb-low: rgba(0,0,0,.3); --sb-thread: hsl(17
 .quote { font-size: 3.7cqw; line-height: 1.4; font-style: italic; color: rgba(255,255,255,.9); margin-top: 1cqw; }
 .slogan { position: absolute; left: 0; right: 0; bottom: 4.4cqw; font-family: "Great Vibes", "Snell Roundhand", cursive; font-size: 6cqw; color: #8ef3ff; text-align: center; }
 
-.cut.photo { left: -3%; top: 0; bottom: auto; width: 106%; height: 100%; max-width: none; object-fit: cover; filter: saturate(1.12) contrast(1.06) brightness(.95);
-  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 98%); mask-image: linear-gradient(180deg, #000 55%, transparent 98%); transform: translate3d(calc(var(--px, 0) * -4cqw), calc(var(--py, 0) * -1.5cqw), 0) scale(1.03); }
+.cut.photo { left: -3%; top: 0; bottom: auto; width: 106%; height: 100%; max-width: none; object-fit: cover; 
+   transform: translate3d(calc(var(--px, 0) * -4cqw), calc(var(--py, 0) * -1.5cqw), 0) scale(1.0001); }
 /* ---------- Visor (lightbox) ---------- */
 .lb { position: fixed; inset: 0; z-index: 500; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px 20px; background: hsl(var(--background) / .55);
   -webkit-backdrop-filter: blur(26px) saturate(160%); backdrop-filter: blur(26px) saturate(160%); opacity: 0; transition: opacity .45s var(--ease); perspective: 1400px; }
@@ -219,3 +219,28 @@ body.lb-on { overflow: hidden; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .js .rv { opacity: 1; transform: none; filter: none; }
 }
+
+/* ---------- Más vida (v7) ---------- */
+.cut.photo { image-rendering: -webkit-optimize-contrast; backface-visibility: hidden; }
+.face.front .shade { background: linear-gradient(180deg, rgba(0,0,0,.4) 0, transparent 20%, transparent 52%, rgba(2,12,16,.88) 100%); }
+.hero { --gx: 50%; --gy: 30%; }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(520px circle at var(--gx) var(--gy), hsl(var(--primary) / .22), transparent 65%); transition: background .2s; }
+.hero h1 .w { display: inline-block; opacity: 0; transform: translateY(60px) rotateX(-70deg); transform-origin: 50% 100%; animation: wIn .9s var(--spring) forwards; animation-delay: calc(var(--k) * .09s + .1s); }
+@keyframes wIn { to { opacity: 1; transform: none; } }
+.gradient-text { animation: shimmer 6s linear infinite; }
+@keyframes shimmer { to { background-position: -250% 0; } }
+.js .cards .card.rv { opacity: 0; transform: perspective(900px) rotateX(55deg) translateY(70px) scale(.9); filter: none; transition: opacity .8s var(--ease), transform 1s var(--spring); transition-delay: var(--d, 0s); }
+.js .cards .card.rv.in { opacity: 1; transform: none; }
+.cards .card.in { animation: bob 6s ease-in-out infinite; animation-delay: calc(var(--d, 0s) * 4); }
+@keyframes bob { 50% { translate: 0 -7px; } }
+.cards .card:hover { animation-play-state: paused; z-index: 2; }
+.card .face::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.22) 50%, transparent 62%); background-size: 260% 100%; background-position: 140% 0; }
+.card:hover .face::after { animation: sweep 1.1s var(--ease); }
+@keyframes sweep { to { background-position: -60% 0; } }
+.tile::after, .num-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 40%, hsl(var(--primary) / .18) 50%, transparent 60%); transform: translateX(-120%); transition: transform .9s var(--ease); pointer-events: none; }
+.tile:hover::after { transform: translateX(120%); }
+.num-tile { position: relative; overflow: hidden; border-radius: var(--r-lg); transition: transform .4s var(--spring); }
+.num-tile:hover { transform: translateY(-6px) scale(1.04); }
+.marquee-in { animation-duration: 28s !important; }
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 90; }
+@media (prefers-reduced-motion: reduce) { .hero h1 .w, .cards .card.in, .gradient-text { animation: none; opacity: 1; transform: none; } .js .cards .card.rv { opacity: 1; transform: none; } }

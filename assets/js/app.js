@@ -233,5 +233,21 @@
       requestAnimationFrame(loop);
     })(0);
   }
+  /* Palabras del título animadas */
+  var h1 = document.querySelector(".hero h1");
+  if (h1 && !reduce) { var k = 0; (function wrap(n) { [].slice.call(n.childNodes).forEach(function (c) {
+    if (c.nodeType === 3) { var f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(function (t) { if (!t.trim()) { f.appendChild(document.createTextNode(t)); return; } var w = document.createElement("span"); w.className = "w"; w.style.setProperty("--k", k++); w.textContent = t; f.appendChild(w); }); n.replaceChild(f, c); }
+    else if (c.nodeType === 1 && c.tagName !== "BR") wrap(c); }); })(h1); h1.classList.remove("rv"); h1.style.opacity = 1; h1.style.transform = "none"; h1.style.filter = "none"; }
+  /* Luz que sigue al puntero en la portada */
+  var hero = $("#inicio");
+  if (hero && !reduce) addEventListener("pointermove", function (e) { var r = hero.getBoundingClientRect(); hero.style.setProperty("--gx", (e.clientX - r.left) + "px"); hero.style.setProperty("--gy", (e.clientY - r.top) + "px"); }, { passive: true });
+  /* Confeti turquesa al abrir una tarjeta */
+  function confetti() {
+    if (reduce) return; var cv = document.createElement("canvas"); cv.className = "confetti"; cv.width = innerWidth; cv.height = innerHeight; document.body.appendChild(cv);
+    var g = cv.getContext("2d"), cols = ["#22c3d6", "#8ef3ff", "#ffffff", "#0b6a78"], P = [];
+    for (var i = 0; i < 70; i++) P.push({ x: innerWidth / 2, y: innerHeight * 0.55, vx: (Math.random() - .5) * 16, vy: -Math.random() * 15 - 4, s: 4 + Math.random() * 6, r: Math.random() * 6, c: cols[i % 4] });
+    var n = 0; (function f() { g.clearRect(0, 0, cv.width, cv.height); P.forEach(function (p) { p.vy += .38; p.x += p.vx; p.y += p.vy; p.r += .2; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); }); if (++n < 90) requestAnimationFrame(f); else cv.remove(); })();
+  }
+  var _open = open; open = function (i, from) { _open(i, from); confetti(); };
   onScroll();
 })();

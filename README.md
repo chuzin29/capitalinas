@@ -16,6 +16,10 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 27/11/2026 (noche) · Más animaciones y fotos más nítidas (Brandon, con Claude)
+- Fotos sin filtros ni máscaras que las suavizaban (más nítidas; el tamaño original de las fotos sigue limitando).
+- Título animado por palabras, luz que sigue al puntero, tarjetas que entran en 3D y flotan, brillo que cruza al pasar el mouse, confeti al abrir una tarjeta.
+
 ### 27/11/2026 (tarde) · Fotos completas y 3D más fuerte (Brandon, con Claude)
 - Los recortes se veían mal: ahora las fotos de acción se encuadran completas en la tarjeta (con degradado), sin recorte automático.
 - 3D más marcado: inclinación hasta ±30°, respuesta inmediata, el puntero mueve la portada y el visor desde cualquier parte; el giroscopio mueve todas las tarjetas (en iPhone pide permiso al primer toque).
