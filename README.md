@@ -26,7 +26,8 @@ Brandon manda una captura de la tabla de estadísticas del equipo en FESABAL (LD
 2. Actualizar `stats` en `assets/js/jugadoras.js`: `pj` = J, `pts` = PTS, `ppp` = PPJ, `rpp` = RPJ (rebotes por juego), `app` = APJ, `rop` = RPJ de robadas (segundo RPJ, después de REC), `tl` = TL%.
 3. Revisar que las frases de las tarjetas siguen siendo ciertas (por ejemplo «máxima anotadora» o «líder en asistencias»): si cambió quién lidera, cambiar la frase. No inventar datos; si una cifra no se ve, dejarla como está o `null` y avisar.
 4. Si cambia el nombre de la temporada, actualizar `temporada` en `EQUIPO`.
-5. Subir el `?v=` de `jugadoras.js` en `index.html`, agregar la entrada al registro de cambios y hacer commit como chuzin29.
+5. **Jugadora de la semana (MVP):** para cada juego nuevo, restar la tabla anterior a la nueva (Ef, PTS, REB, AST, REC de cada jugadora). MVP = mayor eficiencia (Ef) del juego; desempate, más puntos del juego. Agregar un objeto a `window.SEMANAS` en `jugadoras.js` (`juego`, `mvp` = número, `linea` {pts, reb, ast, rec, ef}, `podio` top 3 con {num, ef}; `rival` es opcional y solo si Brandon lo dice). Guardar siempre la tabla anterior (los totales actuales de `jugadoras.js`) ANTES de actualizarla. Sin datos en `SEMANAS` la sección no aparece.
+6. Subir el `?v=` de `jugadoras.js` en `index.html`, agregar la entrada al registro de cambios y hacer commit como chuzin29.
 
 ## Cómo llenar las tarjetas
 
@@ -55,6 +56,9 @@ python3 -m http.server 8000
 ```
 
 ## Cambios (registro)
+
+### 28/11/2026 (6) · Jugadora de la semana
+- Nueva sección «La jugadora de la semana» (MVP del juego por eficiencia) con su tarjeta, números del partido y podio top 3. Código: `assets/js/semana.js`, datos: `window.SEMANAS`. Sin datos todavía: aparecerá con la próxima captura de la tabla del equipo (la tabla actual del `jugadoras.js` es la base).
 
 ### 28/11/2026 (4) · Datos extra completos
 - Perfiles con triples, eficiencia, +/- y pérdidas de la tabla del equipo en FESABAL (Clausura 2026). Campos `ext`: `tri`, `ef`, `pm`, `per`.
