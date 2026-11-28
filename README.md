@@ -56,6 +56,9 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 28/11/2026 (3) · Datos extra de Capitalinas
+- Perfiles con minutos por juego, asistencias, rebotes, recuperaciones, bloqueos, triples, eficiencia y +/- (de la tabla del equipo en FESABAL, Clausura 2026). Campos nuevos en `ext`: `tri`, `ef`, `pm`.
+
 ### 28/11/2026 (2) · Solo Clausura (Brandon, con Claude)
 - Los perfiles muestran únicamente la temporada Clausura 2026; se quitó cualquier dato de Apertura.
 
