@@ -16,6 +16,9 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 27/11/2026 (noche, 2)
+- Sin emojis ni símbolos de texto: flechas, cerrar y estrellas ahora son SVG.
+
 ### 27/11/2026 (noche) · Más animaciones y fotos más nítidas (Brandon, con Claude)
 - Fotos sin filtros ni máscaras que las suavizaban (más nítidas; el tamaño original de las fotos sigue limitando).
 - Título animado por palabras, luz que sigue al puntero, tarjetas que entran en 3D y flotan, brillo que cruza al pasar el mouse, confeti al abrir una tarjeta.

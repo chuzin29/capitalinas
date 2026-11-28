@@ -244,3 +244,7 @@ body.lb-on { overflow: hidden; }
 .marquee-in { animation-duration: 28s !important; }
 .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 90; }
 @media (prefers-reduced-motion: reduce) { .hero h1 .w, .cards .card.in, .gradient-text { animation: none; opacity: 1; transform: none; } .js .cards .card.rv { opacity: 1; transform: none; } }
+.lb-x, .lb-nav { display: inline-flex; align-items: center; justify-content: center; }
+.lb-x svg, .lb-nav svg { width: 20px; height: 20px; }
+.link-more svg { width: .9em; height: .9em; vertical-align: -.08em; }
+.marquee i svg { width: .8em; height: .8em; vertical-align: middle; }

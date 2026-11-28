@@ -74,7 +74,7 @@
   mount($("#heroCard"), J[best], best);
 
   /* ---------- Cinta, números y líderes ---------- */
-  var names = J.map(function (j) { return esc(j.nombre + " " + j.apellido); }).join(" <i>✦</i> ") + " <i>✦</i> ";
+  var names = J.map(function (j) { return esc(j.nombre + " " + j.apellido); }).join(" <i><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></i> ") + " <i><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></i> ";
   $("#marquee").innerHTML = '<span>' + names + '</span><span>' + names + "</span>";
   $("#temp1").textContent = E.temporada;
   var totalPts = J.reduce(function (a, j) { return a + (j.stats.pts || 0); }, 0);
