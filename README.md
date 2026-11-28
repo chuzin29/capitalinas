@@ -16,6 +16,9 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 27/11/2026 (noche, 6)
+- Portada: «CAPITALINAS» con efecto líquido tipo symbiote siempre activo (suave, se lee). El 3D automático y el giroscopio ya no se apagan con «reducir animaciones» del teléfono.
+
 ### 27/11/2026 (noche, 5)
 - Cinta de nombres nueva: grande, continua (sin saltos) y sigue en movimiento aunque el teléfono tenga animaciones reducidas.
 

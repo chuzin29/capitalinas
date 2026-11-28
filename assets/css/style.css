@@ -310,3 +310,8 @@ h1, h2 { font-family: var(--font-disp); font-style: italic; font-weight: 900; te
 .mq i { display: inline-flex; color: rgb(var(--ball)); font-size: .6em; }
 @keyframes mqx { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee-in { animation: mqx 70s linear infinite !important; } }
+
+/* CAPITALINAS: efecto symbiote siempre activo (suave para poder leerse) */
+.sym { display: inline-block; color: #2fd6e8; -webkit-text-fill-color: #2fd6e8; filter: url(#sym) drop-shadow(0 .04em .12em rgba(0,0,0,.45)); text-shadow: 0 0 .35em rgba(34,195,214,.55); padding: .04em .06em; opacity: 1 !important; transform: none !important; animation: none !important; }
+.hero h1 { font-size: clamp(3rem, 14.5vw, 10rem); }
+.hero h1 .sym { font-size: 1em; }

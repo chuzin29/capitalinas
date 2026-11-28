@@ -132,14 +132,14 @@
       down = false;
       host.querySelectorAll(".card").forEach(function (c) { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); c.style.setProperty("--px", 0); c.style.setProperty("--py", 0); c.classList.remove("touch-on"); });
     }
-    if (reduce) return;
+    
     host.addEventListener("pointerdown", function (e) { if (e.pointerType === "touch") down = true; move(e); });
     host.addEventListener("pointermove", move, { passive: true });
     host.addEventListener("pointerup", reset); host.addEventListener("pointercancel", reset); host.addEventListener("pointerleave", reset);
   }
   tilt(document.querySelector("main")); tilt($("#lb"));
   var lastPtr = 0;
-  if (!reduce) addEventListener("pointermove", function (e) {
+  addEventListener("pointermove", function (e) {
     if (e.pointerType === "touch") return;
     [$("#heroCard"), $("#lbCard")].forEach(function (c) {
       if (!c || e.target.closest(".card") === c) return;
@@ -219,7 +219,7 @@
       }, { once: false });
     } else startGyro();
   }
-  if (!reduce) {
+  {
     (function loop(t) {
       var cs = [].slice.call(document.querySelectorAll(".card")).filter(function (c) { return !c.closest("[hidden]"); });
       cs.forEach(function (c) {
@@ -238,7 +238,7 @@
   var h1 = document.querySelector(".hero h1");
   if (h1 && !reduce) { var k = 0; (function wrap(n) { [].slice.call(n.childNodes).forEach(function (c) {
     if (c.nodeType === 3) { var f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(function (t) { if (!t.trim()) { f.appendChild(document.createTextNode(t)); return; } var w = document.createElement("span"); w.className = "w"; w.style.setProperty("--k", k++); w.textContent = t; f.appendChild(w); }); n.replaceChild(f, c); }
-    else if (c.nodeType === 1 && c.tagName !== "BR") wrap(c); }); })(h1); h1.classList.remove("rv"); h1.style.opacity = 1; h1.style.transform = "none"; h1.style.filter = "none"; }
+    else if (c.nodeType === 1 && c.tagName !== "BR" && !c.classList.contains("sym")) wrap(c); }); })(h1); h1.classList.remove("rv"); h1.style.opacity = 1; h1.style.transform = "none"; h1.style.filter = "none"; }
   /* Luz que sigue al puntero en la portada */
   var hero = $("#inicio");
   if (hero && !reduce) addEventListener("pointermove", function (e) { var r = hero.getBoundingClientRect(); hero.style.setProperty("--gx", (e.clientX - r.left) + "px"); hero.style.setProperty("--gy", (e.clientY - r.top) + "px"); }, { passive: true });
