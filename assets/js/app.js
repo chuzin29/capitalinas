@@ -37,7 +37,7 @@
 
   /* ---------- Tarjeta ---------- */
   var LOGO = '<img class="logo-tl" src="assets/logo.png" alt="" draggable="false">';
-  var STRK = '<svg class="strk" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fe0f0"/><stop offset="1" stop-color="#0b6a78"/></linearGradient></defs><g filter="url(#rough)" fill="url(#tg)"><path d="M0 0H42L27 8L36 11L0 40Z"/><path d="M0 4L20 0L10 12L18 15L0 28Z" opacity=".6"/><path d="M0 68L7 76L3 90L12 101L0 120Z"/><path d="M0 96L5 100L0 108Z" opacity=".7"/><path d="M100 104L100 140H58L82 131L74 126Z"/><path d="M100 120L88 140H70L95 128Z" opacity=".6"/><path d="M100 60L94 70L100 86Z" opacity=".5"/></g></svg>';
+  var STRK = '<svg class="strk" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fe0f0"/><stop offset="1" stop-color="#0b6a78"/></linearGradient></defs><g fill="url(#tg)"><path d="M0 0H42L27 8L36 11L0 40Z"/><path d="M0 4L20 0L10 12L18 15L0 28Z" opacity=".6"/><path d="M0 68L7 76L3 90L12 101L0 120Z"/><path d="M0 96L5 100L0 108Z" opacity=".7"/><path d="M100 104L100 140H58L82 131L74 126Z"/><path d="M100 120L88 140H70L95 128Z" opacity=".6"/><path d="M100 60L94 70L100 86Z" opacity=".5"/></g></svg>';
   var CROWN = '<svg viewBox="0 0 24 16" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M2 14h20M3 14L2 5l5 4 5-7 5 7 5-4-1 9Z"/></svg>';
   var STATS = [["pj", "PJ"], ["ppp", "PPJ"], ["rpp", "RPJ"], ["app", "APJ"], ["rop", "ROB"], ["tl", "TL%"]];
   function inner(j) {
@@ -58,7 +58,7 @@
         '<div class="role"><i></i>' + (rol === "Capitana" ? CROWN : "") + "<b>" + esc(rol) + "</b><i></i></div>" +
         '<div class="bl">CAPITALINAS<br><small>BASKETBALL CLUB</small></div><div class="br">Juntas Somos Más</div>' +
         '<div class="foil"></div></div>' +
-      '<div class="face back"><div class="bgc">' + ghostImg + STRK + '<div class="shade"></div></div>' +
+      '<div class="face back"><div class="bgc">' + STRK + '<div class="shade"></div></div>' +
         '<div class="bk"><img class="logo-s" src="assets/logo.png" alt="" draggable="false"><small>' + esc(E.temporada) + '</small><span class="fn">' + esc(j.nombre) + '</span><span class="x3d ln" data-t="' + ap + '">' + ap + '</span>' +
         '<div class="sg">' + st + '</div><p class="quote">“' + esc(j.frase) + '”</p></div><div class="foil"></div></div>' +
       "</div>";
@@ -126,7 +126,7 @@
       c.style.setProperty("--ry", ((x - 0.5) * 30).toFixed(1) + "deg");
       c.style.setProperty("--px", ((x - 0.5) * 2).toFixed(2)); c.style.setProperty("--py", ((y - 0.5) * 2).toFixed(2));
       c.style.setProperty("--mx", (x * 100).toFixed(0) + "%"); c.style.setProperty("--my", (y * 100).toFixed(0) + "%");
-      c.classList.add("touch-on");
+      c.classList.add("touch-on"); lastPtr = Date.now();
     }
     function reset(e) {
       down = false;
@@ -224,8 +224,10 @@
       fr++; var lbOpen = document.body.classList.contains("lb-on");
       var cs = lbOpen ? [lbc] : [].slice.call(document.querySelectorAll(".card")).filter(function (c) { return !c.closest("[hidden]"); });
       if (!lbOpen && (fr & 1)) { requestAnimationFrame(loop); return; }
+      if (!lbOpen) { var best = null, bd = 1e9; cs.forEach(function (c) { var r = c.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight / 2); if (d < bd) { bd = d; best = c; } }); cs = cs.filter(function (c) { return c === best || c.id === "heroCard"; }); }
       cs.forEach(function (c) {
-        if (c.classList.contains("touch-on") && (!gyro || c.matches(":active"))) { if (Date.now() - lastPtr > 1500 && !c.matches(":hover")) c.classList.remove("touch-on"); else return; }
+        if (c.classList.contains("flipping")) return;
+        if (c.classList.contains("touch-on")) { if (Date.now() - lastPtr > 1200 && !c.matches(":hover") && !c.matches(":active")) c.classList.remove("touch-on"); else return; }
         var r = c.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
         var ph = (c.dataset.i | 0) * 0.9;
         var a = gyro ? gyro.a : Math.sin(t / 1500 + ph) * 0.85, bb = gyro ? gyro.b : Math.cos(t / 2100 + ph) * 0.6;
@@ -246,7 +248,7 @@
   if (hero && !reduce) addEventListener("pointermove", function (e) { var r = hero.getBoundingClientRect(); hero.style.setProperty("--gx", (e.clientX - r.left) + "px"); hero.style.setProperty("--gy", (e.clientY - r.top) + "px"); }, { passive: true });
   /* Confeti turquesa al abrir una tarjeta */
   function confetti() {
-    if (reduce) return; var cv = document.createElement("canvas"); cv.className = "confetti"; cv.width = innerWidth; cv.height = innerHeight; document.body.appendChild(cv);
+    if (reduce || matchMedia("(pointer: coarse)").matches) return; var cv = document.createElement("canvas"); cv.className = "confetti"; cv.width = innerWidth; cv.height = innerHeight; document.body.appendChild(cv);
     var g = cv.getContext("2d"), cols = ["#22c3d6", "#8ef3ff", "#ffffff", "#0b6a78"], P = [];
     for (var i = 0; i < 70; i++) P.push({ x: innerWidth / 2, y: innerHeight * 0.55, vx: (Math.random() - .5) * 16, vy: -Math.random() * 15 - 4, s: 4 + Math.random() * 6, r: Math.random() * 6, c: cols[i % 4] });
     var n = 0; (function f() { g.clearRect(0, 0, cv.width, cv.height); P.forEach(function (p) { p.vy += .38; p.x += p.vx; p.y += p.vy; p.r += .2; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); }); if (++n < 90) requestAnimationFrame(f); else cv.remove(); })();

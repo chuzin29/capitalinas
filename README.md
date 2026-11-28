@@ -16,6 +16,10 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 27/11/2026 (noche, 9)
+- Estabilidad en iPhone: fotos de acción reducidas a 720 px (antes 1440, se cerraba la página por memoria), sin filtro SVG en los trazos, reverso sin foto, sin confeti en teléfono y solo se mueve sola la tarjeta más cercana al centro.
+- Sin choque entre dedo y giroscopio: mientras tocas, el movimiento automático se pausa; el giro de tarjeta ya no se interrumpe cada fotograma.
+
 ### 27/11/2026 (noche, 8)
 - Más fluido: menos trabajo por fotograma (las tarjetas de la lista se mueven a mitad de ritmo, el visor abierto anima solo su tarjeta, efecto líquido pausado fuera de pantalla y más ligero).
 - Al tocar la tarjeta abierta ahora gira con animación (se agranda, da la vuelta con rebote y un destello).

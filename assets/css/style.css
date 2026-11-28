@@ -327,3 +327,12 @@ h1, h2 { font-family: var(--font-disp); font-style: italic; font-weight: 900; te
 .lb-card.flipping::before { content: ""; position: absolute; inset: -6%; z-index: -1; border-radius: 8cqw; background: radial-gradient(closest-side, hsl(var(--primary) / .55), transparent 75%); animation: flipGlow .95s ease-out; pointer-events: none; }
 @keyframes flipGlow { 0% { opacity: 0; transform: scale(.8); } 40% { opacity: 1; } 100% { opacity: 0; transform: scale(1.3); } }
 .lb-card.flip .card-in { transform: rotateX(calc(var(--rx, 0deg) + var(--st, 0deg))) rotateY(calc(180deg + var(--ry, 0deg))); }
+
+/* ====== estabilidad en iPhone (menos memoria) ====== */
+.card, .card-in { will-change: auto; }
+.card-in, .card.touch-on .card-in { transition: none !important; }
+.lb-card.flipping .card-in { transition: transform .8s cubic-bezier(.25, 1, .35, 1) !important; scale: 1.06; }
+.lb-card.flipping::before { display: none; }
+.cards .card-in, .cards .face, .cards .txt, .cards .bk { transform-style: flat; }
+.cards .card:hover .card-in { scale: 1; }
+@media (pointer: coarse) { .sym { filter: drop-shadow(0 .04em .1em rgba(0,0,0,.4)); } .ghost-ph { filter: grayscale(1) brightness(.6); } .lb { -webkit-backdrop-filter: none; backdrop-filter: none; background: hsl(var(--background) / .96); } }
