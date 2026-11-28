@@ -9,6 +9,7 @@ Página-regalo con una tarjeta coleccionable (estilo póster NBA) para cada juga
 
 ## Pendiente (lo más importante primero)
 
+- **Estadísticas automáticas desde FESABAL** (idea del dueño): que la web llame a los datos al cargar, sin números fijos. Falta la URL de la petición que usa el widget de Sportradar (F12 → Network → Fetch/XHR en la página de estadísticas del equipo). Si tiene CORS, se llama directo; si no, función serverless en Vercel. Alternativa: iframe del widget oficial. Falta además el enlace del widget de Capitalinas.
 1. **Fotos originales de las jugadoras.** Las actuales son capturas de pantalla pequeñas. Cuando haya fotos grandes (idealmente verticales, jugadora grande y de cuerpo completo o hasta la cintura):
    - Guardarlas en `assets/fotos/<nombre>-<apellido>-accion.jpg`, a 720–900 px de ancho máximo (más pesa y Safari en iPhone se queda sin memoria).
    - En `jugadoras.js` poner `accion: "assets/fotos/..."` y `modo: "foto"` en esa jugadora (la tarjeta usa la foto completa, sin recorte).
