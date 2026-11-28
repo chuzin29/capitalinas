@@ -18,6 +18,16 @@ Página-regalo con una tarjeta coleccionable (estilo póster NBA) para cada juga
 3. **Frases** de cada tarjeta: están escritas a partir de las estadísticas; se pueden cambiar por frases personales de cada jugadora.
 4. Probar en teléfonos reales (Android e iPhone) cada vez que se agregue un efecto.
 
+## Actualizar después de cada juego
+
+Brandon manda una captura de la tabla de estadísticas del equipo en FESABAL (LDU16F, temporada en curso). Pasos:
+
+1. Leer la fila de cada jugadora por su número (el número identifica a la jugadora; no mezclar con otras temporadas como Apertura).
+2. Actualizar `stats` en `assets/js/jugadoras.js`: `pj` = J, `pts` = PTS, `ppp` = PPJ, `rpp` = RPJ (rebotes por juego), `app` = APJ, `rop` = RPJ de robadas (segundo RPJ, después de REC), `tl` = TL%.
+3. Revisar que las frases de las tarjetas siguen siendo ciertas (por ejemplo «máxima anotadora» o «líder en asistencias»): si cambió quién lidera, cambiar la frase. No inventar datos; si una cifra no se ve, dejarla como está o `null` y avisar.
+4. Si cambia el nombre de la temporada, actualizar `temporada` en `EQUIPO`.
+5. Subir el `?v=` de `jugadoras.js` en `index.html`, agregar la entrada al registro de cambios y hacer commit como chuzin29.
+
 ## Cómo llenar las tarjetas
 
 Edita solo `assets/js/jugadoras.js`. Campos: `nombre`, `apellido`, `numero`, `posicion`, `foto` (recorte PNG), `accion` (foto de acción JPG), `modo: "foto"` (usa la foto de acción completa), `enc` (encuadre de la foto), `rol`, `frase` y `stats` (PJ, PPP, RPP, APP, ROP, TL%). Lo que quede en `null` se muestra como «—». Usa solo fotos con permiso de la jugadora y de sus padres o tutoras.
