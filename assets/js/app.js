@@ -173,7 +173,7 @@
   document.addEventListener("click", function (e) {
     var c = e.target.closest("main .card");
     if (c) { open(+c.dataset.i, c); return; }
-    if (e.target.closest("#lbCard")) { lbc.classList.toggle("flip"); return; }
+    if (e.target.closest("#lbCard")) { lbc.classList.add("flipping"); lbc.classList.toggle("flip"); clearTimeout(lbc._ft); lbc._ft = setTimeout(function () { lbc.classList.remove("flipping"); }, 950); return; }
     if (e.target === lb || e.target.closest(".lb-stage") === e.target) close();
   });
   $("#lbClose").addEventListener("click", close);
@@ -220,8 +220,10 @@
     } else startGyro();
   }
   {
-    (function loop(t) {
-      var cs = [].slice.call(document.querySelectorAll(".card")).filter(function (c) { return !c.closest("[hidden]"); });
+    var fr = 0; (function loop(t) {
+      fr++; var lbOpen = document.body.classList.contains("lb-on");
+      var cs = lbOpen ? [lbc] : [].slice.call(document.querySelectorAll(".card")).filter(function (c) { return !c.closest("[hidden]"); });
+      if (!lbOpen && (fr & 1)) { requestAnimationFrame(loop); return; }
       cs.forEach(function (c) {
         if (c.classList.contains("touch-on") && (!gyro || c.matches(":active"))) { if (Date.now() - lastPtr > 1500 && !c.matches(":hover")) c.classList.remove("touch-on"); else return; }
         var r = c.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return;
@@ -250,5 +252,8 @@
     var n = 0; (function f() { g.clearRect(0, 0, cv.width, cv.height); P.forEach(function (p) { p.vy += .38; p.x += p.vx; p.y += p.vy; p.r += .2; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); }); if (++n < 90) requestAnimationFrame(f); else cv.remove(); })();
   }
   var _open = open; open = function (i, from) { _open(i, from); confetti(); };
+  /* pausa el efecto líquido cuando el título no se ve */
+  var symEl = document.querySelector(".sym");
+  if (symEl && window.IntersectionObserver) new IntersectionObserver(function (en) { symEl.style.filter = en[0].isIntersecting ? "" : "none"; }).observe(symEl);
   onScroll();
 })();
