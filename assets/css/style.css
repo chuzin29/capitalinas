@@ -336,3 +336,19 @@ h1, h2 { font-family: var(--font-disp); font-style: italic; font-weight: 900; te
 .cards .card-in, .cards .face, .cards .txt, .cards .bk { transform-style: flat; }
 .cards .card:hover .card-in { scale: 1; }
 @media (pointer: coarse) { .sym { filter: drop-shadow(0 .04em .1em rgba(0,0,0,.4)); } .ghost-ph { filter: grayscale(1) brightness(.6); } .lb { -webkit-backdrop-filter: none; backdrop-filter: none; background: hsl(var(--background) / .96); } }
+
+/* ====== cierre de la página ====== */
+.about { padding-top: 96px; padding-bottom: 88px; position: relative; }
+.about::before { content: ""; position: absolute; left: 50%; top: 0; width: min(560px, 120%); aspect-ratio: 1; transform: translateX(-50%); background: radial-gradient(closest-side, hsl(var(--primary) / .18), transparent 72%); pointer-events: none; }
+.about > * { position: relative; }
+.about-logo { width: 104px; height: 104px; border-radius: 50%; margin: 0 auto 26px; box-shadow: 0 0 0 4px hsl(var(--primary) / .35), 0 18px 40px -12px hsl(var(--primary) / .6); animation: spinSlow 24s linear infinite; }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.about h2 { margin-bottom: 18px; }
+.about-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 26px 0 30px; }
+.pill { display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: .98rem; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); transition: transform .3s var(--spring), box-shadow .3s; box-shadow: 0 12px 28px -14px hsl(var(--primary) / .8); }
+.pill:hover { transform: translateY(-3px); } .pill:active { transform: scale(.96); }
+.pill svg { width: 18px; height: 18px; }
+.pill.ghost { background: transparent; color: hsl(var(--foreground)); box-shadow: inset 0 0 0 1.5px hsl(var(--line)); }
+.footer { padding: 26px 0 max(26px, env(safe-area-inset-bottom)); border-top: 1px solid hsl(var(--line)); }
+.foot-in { display: flex; align-items: center; justify-content: center; gap: 12px; color: hsl(var(--muted-foreground)); font-size: .95rem; }
+.foot-in img { border-radius: 50%; }
