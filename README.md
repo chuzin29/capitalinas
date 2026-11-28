@@ -16,6 +16,9 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 27/11/2026 (noche, 11)
+- Modo ligero en iPhone/iPad: sin manchas borrosas, sin desenfoques, sin efecto líquido del título ni 3D en la lista; el visor conserva el 3D y el giro. Evita que Safari se quede sin memoria y recargue.
+
 ### 27/11/2026 (noche, 10)
 - Cierre de la página: escudo del club, botón a Instagram, «Volver arriba» y pie más cuidado.
 

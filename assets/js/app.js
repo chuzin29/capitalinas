@@ -220,7 +220,8 @@
     } else startGyro();
   }
   {
-    var fr = 0; (function loop(t) {
+    var lite = document.documentElement.classList.contains("lite"), fr = 0; (function loop(t) {
+      if (lite && !document.body.classList.contains("lb-on")) { requestAnimationFrame(loop); return; }
       fr++; var lbOpen = document.body.classList.contains("lb-on");
       var cs = lbOpen ? [lbc] : [].slice.call(document.querySelectorAll(".card")).filter(function (c) { return !c.closest("[hidden]"); });
       if (!lbOpen && (fr & 1)) { requestAnimationFrame(loop); return; }
