@@ -1,6 +1,6 @@
 # Capitalinas BC · U16 Femenino
 
-Página con tarjetas tipo NBA para las jugadoras de Capitalinas BC (Liga de Desarrollo de FESABAL). HTML, CSS y JS sin dependencias; diseño basado en el proyecto [67](https://github.com/chuzin29/67) con los colores del club.
+Página con tarjetas tipo NBA para las jugadoras de Capitalinas BC (Liga de Desarrollo de FESABAL). HTML, CSS y JS sin dependencias.
 
 ## Cómo llenar las tarjetas
 
@@ -19,28 +19,28 @@ python3 -m http.server 8000
 ### 27/11/2026 (noche, 2)
 - Sin emojis ni símbolos de texto: flechas, cerrar y estrellas ahora son SVG.
 
-### 27/11/2026 (noche) · Más animaciones y fotos más nítidas (Brandon, con Claude)
+### 27/11/2026 (noche) · Más animaciones y fotos más nítidas
 - Fotos sin filtros ni máscaras que las suavizaban (más nítidas; el tamaño original de las fotos sigue limitando).
 - Título animado por palabras, luz que sigue al puntero, tarjetas que entran en 3D y flotan, brillo que cruza al pasar el mouse, confeti al abrir una tarjeta.
 
-### 27/11/2026 (tarde) · Fotos completas y 3D más fuerte (Brandon, con Claude)
+### 27/11/2026 (tarde) · Fotos completas y 3D más fuerte
 - Los recortes se veían mal: ahora las fotos de acción se encuadran completas en la tarjeta (con degradado), sin recorte automático.
 - 3D más marcado: inclinación hasta ±30°, respuesta inmediata, el puntero mueve la portada y el visor desde cualquier parte; el giroscopio mueve todas las tarjetas (en iPhone pide permiso al primer toque).
 
-### 27/11/2026 · Tarjetas estilo póster con efecto 3D (Brandon, con Claude)
+### 27/11/2026 · Tarjetas estilo póster con efecto 3D
 - Tarjetas rediseñadas como el póster del club: jugadora recortada, copia en gris al fondo, trazos turquesa, nombre en cursiva, apellido metálico y número con extrusión 3D, logo real (`assets/logo.png`).
 - Efecto 3D por capas (paralaje): al mover el mouse o el dedo cada capa se desplaza distinto; en teléfono también responde al giroscopio y la portada/visor se mueven solos.
 - Corregido el brillo que blanqueaba la tarjeta en el visor (ahora mezcla suave `soft-light`).
 - Fotos de acción de Camila, Emily, Fiorella, Fátima, Iris y Valeria; las demás recortadas de la foto del equipo (`assets/fotos/`).
 - Camila marcada como «Capitana» (según el póster del club). Pendiente: confirmar roles de las demás y posiciones; fotos originales de Daniela, Kenia y Melody.
 
-### 26/11/2026 (noche) · Rediseño tipo Apple, fotos y tarjetas Upper Deck (Brandon, con Claude)
+### 26/11/2026 (noche) · Rediseño tipo Apple, fotos y tarjetas Upper Deck
 - Diseño más limpio (vidrio esmerilado, tipografía grande, revelado al hacer scroll, manchas animadas, cinta de nombres, números que cuentan, tarjetas de líderes).
 - Tarjetas con marco blanco, barra lateral «CAPITALINAS» y barra de nombre; inclinación 3D con brillo (ratón y dedo), brillo ligado al scroll y visor a pantalla completa (voltear, flechas, deslizar).
 - Botón symbiote de 67 (`assets/js/symbiote.js`) ahora también en pantallas táctiles: la mancha merodea sola y persigue el dedo.
 - Fotos recortadas de las capturas de FESABAL en `assets/fotos/` (7 de 9; faltan Emily y Kenia, que no tienen foto en FESABAL).
 - Pendiente: fotos de mayor calidad (las actuales son pequeñas) y posiciones.
 
-### 26/11/2026 · Primera versión (Brandon, con Claude)
+### 26/11/2026 · Primera versión
 - Estructura inicial: `index.html`, `assets/css/style.css`, `assets/js/app.js`, `assets/js/jugadoras.js`.
 - Pendiente: roster real, estadísticas oficiales de FESABAL, fotos y frases.
