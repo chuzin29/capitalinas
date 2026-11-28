@@ -12,7 +12,7 @@ Página-regalo con una tarjeta coleccionable (estilo póster NBA) para cada juga
 1. **Fotos originales de las jugadoras.** Las actuales son capturas de pantalla pequeñas. Cuando haya fotos grandes (idealmente verticales, jugadora grande y de cuerpo completo o hasta la cintura):
    - Guardarlas en `assets/fotos/<nombre>-<apellido>-accion.jpg`, a 720–900 px de ancho máximo (más pesa y Safari en iPhone se queda sin memoria).
    - En `jugadoras.js` poner `accion: "assets/fotos/..."` y `modo: "foto"` en esa jugadora (la tarjeta usa la foto completa, sin recorte).
-   - Daniela, Kenia y Melody no tienen foto de acción: hoy usan un recorte de la foto del equipo (`daniela-campos.png`, `kenia-coreas.png`, `melody-vanegas.png`). Emily y Kenia no tienen foto en FESABAL.
+   - Solo falta foto de acción de **Kenia** (usa un recorte de la foto del equipo, `kenia-coreas.png`). Emily y Kenia no tienen foto en FESABAL. Daniela y Melody ya tienen foto de acción (recortes de fotos que mandó Brandon; la de Daniela es pequeña, sería bueno una mejor).
    - Fátima y Camila tienen la cabeza muy pegada al borde de arriba; se puede ajustar con el campo opcional `enc` (por ejemplo `enc: "40% 0%"`, la posición del `object-position`).
 2. **Roles y posiciones.** Solo Camila tiene `rol: "Capitana"` (según el póster del club). Las demás dicen «Capitalina» y la posición es «Jugadora». Confirmar con el club antes de poner nada.
 3. **Frases** de cada tarjeta: están escritas a partir de las estadísticas; se pueden cambiar por frases personales de cada jugadora.
@@ -45,6 +45,9 @@ python3 -m http.server 8000
 ```
 
 ## Cambios (registro)
+
+### 27/11/2026 (noche, 15)
+- Fotos de acción de Daniela (#23) y Melody (#7). Falta solo Kenia.
 
 ### 27/11/2026 (noche, 14)
 - README: estado, pendientes (fotos originales, roles, frases), reglas del proyecto y lecciones técnicas para quien siga el trabajo.
