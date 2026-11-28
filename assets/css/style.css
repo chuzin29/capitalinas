@@ -248,3 +248,14 @@ body.lb-on { overflow: hidden; }
 .lb-x svg, .lb-nav svg { width: 20px; height: 20px; }
 .link-more svg { width: .9em; height: .9em; vertical-align: -.08em; }
 .marquee i svg { width: .8em; height: .8em; vertical-align: middle; }
+/* Líderes: foto como fondo suave, texto legible */
+.tile .big-ph { position: absolute !important; inset: 0 0 0 auto; width: 78%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 12%; opacity: .9; filter: none; transform: none; right: 0; left: auto; bottom: auto; top: 0;
+  -webkit-mask-image: linear-gradient(270deg, #000 25%, transparent 100%); mask-image: linear-gradient(270deg, #000 25%, transparent 100%); transition: transform .8s var(--ease); }
+.tile::before { z-index: 0; }
+.tile > div, .tile > small { z-index: 2; }
+.tile > div { text-shadow: 0 2px 14px rgba(0,0,0,.7); }
+.tile:hover .big-ph { transform: scale(1.06); }
+.tile .big-ph { width: 54%; -webkit-mask-image: linear-gradient(270deg, #000 45%, transparent 100%); mask-image: linear-gradient(270deg, #000 45%, transparent 100%); }
+.tile > div { text-shadow: none; }
+.tile > div p { font-size: 1rem; line-height: 1.2; margin: 6px 0 2px; }
+.tile b { font-size: clamp(2.2rem, 9vw, 4rem); }

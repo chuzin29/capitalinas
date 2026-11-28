@@ -16,6 +16,9 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 27/11/2026 (noche, 3)
+- Tarjetas de líderes: la foto ahora es un fondo suave a la derecha y el texto no se monta encima.
+
 ### 27/11/2026 (noche, 2)
 - Sin emojis ni símbolos de texto: flechas, cerrar y estrellas ahora son SVG.
 

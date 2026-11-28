@@ -86,7 +86,7 @@
     var bi = 0; J.forEach(function (j, i) { if ((j.stats[l[0]] || 0) > (J[bi].stats[l[0]] || 0)) bi = i; });
     var j = J[bi], val = j.stats[l[0]] || 0;
     return '<div class="tile rv" style="--d:' + (k * 0.08) + 's"><small>' + l[1] + "</small>" +
-      (j.foto ? '<img class="big-ph" src="' + esc(j.foto) + '" alt="" loading="lazy" draggable="false">' : "") +
+      (j.foto ? '<img class="big-ph" src="' + esc(j.accion || j.foto) + '" alt="" loading="lazy" draggable="false">' : "") +
       '<div><b data-to="' + val + '" data-dec="' + (String(val).split(".")[1] || "").length + '">0</b><p>' + esc(j.nombre + " " + j.apellido) + '</p><span class="muted small">' + l[2] + "</span></div></div>";
   }).join("");
   $("#bento").addEventListener("pointermove", function (e) {
