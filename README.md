@@ -56,6 +56,9 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 28/11/2026 (4) · Datos extra completos
+- Perfiles con triples, eficiencia, +/- y pérdidas de la tabla del equipo en FESABAL (Clausura 2026). Campos `ext`: `tri`, `ef`, `pm`, `per`.
+
 ### 28/11/2026 (3) · Datos extra de Capitalinas
 - Perfiles con minutos por juego, asistencias, rebotes, recuperaciones, bloqueos, triples, eficiencia y +/- (de la tabla del equipo en FESABAL, Clausura 2026). Campos nuevos en `ext`: `tri`, `ef`, `pm`.
 
