@@ -46,6 +46,9 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 27/11/2026 (noche, 17)
+- Crédito discreto al final de la página: «creada por chuzin29» con enlace a su perfil de GitHub.
+
 ### 27/11/2026 (noche, 16)
 - Transición suave al tocar y al soltar la tarjeta (antes saltaba de golpe del movimiento automático al dedo).
 
