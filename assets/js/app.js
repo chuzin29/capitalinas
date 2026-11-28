@@ -16,11 +16,16 @@
   });
 
   /* ---------- Barra, progreso y tarjetas ligadas al scroll ---------- */
+  var ball = $("#ball"), heroH1 = document.querySelector(".hero h1"), heroSt = document.querySelector(".hero-stage");
+  function heroPar(y) { if (y > 900) return; if (heroH1) heroH1.style.transform = "translate3d(0," + (y * 0.18) + "px,0)"; if (heroSt) heroSt.style.transform = "translate3d(0," + (y * -0.06) + "px,0)"; }
   var bar = $("#scrollProgress"), top = $(".topbar"), ticking = false;
   function onScroll() {
     ticking = false;
     var h = root, max = Math.max(1, h.scrollHeight - h.clientHeight);
-    bar.style.transform = "scaleX(" + (h.scrollTop / max) + ")";
+    var sp = h.scrollTop / max;
+    bar.style.transform = "scaleX(" + sp + ")";
+    if (ball) ball.style.transform = "translate3d(" + (sp * (innerWidth - 28)) + "px,0,0) rotate(" + (sp * 2400) + "deg)";
+    heroPar(h.scrollTop);
     top.classList.toggle("scrolled", h.scrollTop > 8);
     if (reduce) return;
     var vh = innerHeight;
@@ -258,5 +263,17 @@
   /* pausa el efecto líquido cuando el título no se ve */
   var symEl = document.querySelector(".sym");
   if (symEl && window.IntersectionObserver) new IntersectionObserver(function (en) { symEl.style.filter = en[0].isIntersecting ? "" : "none"; }).observe(symEl);
+  /* Cursor con estela suave y botones magnéticos (solo con ratón) */
+  if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var dot = document.createElement("i"); dot.className = "cursor"; document.body.appendChild(dot);
+    var tx = 0, ty = 0, cx = 0, cy = 0, on = false;
+    addEventListener("pointermove", function (e) { tx = e.clientX; ty = e.clientY; if (!on) { on = true; cx = tx; cy = ty; dot.classList.add("on"); } }, { passive: true });
+    document.addEventListener("pointerover", function (e) { dot.classList.toggle("big", !!e.target.closest("a,button,.card,.tile")); });
+    (function f() { cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18; dot.style.transform = "translate3d(" + (cx - 14) + "px," + (cy - 14) + "px,0)"; requestAnimationFrame(f); })();
+    [].forEach.call(document.querySelectorAll(".pill, .stretch, .icon-btn"), function (b) {
+      b.addEventListener("pointermove", function (e) { var r = b.getBoundingClientRect(); b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * 0.22) + "px," + ((e.clientY - r.top - r.height / 2) * 0.28) + "px)"; });
+      b.addEventListener("pointerleave", function () { b.style.transform = ""; });
+    });
+  }
   onScroll();
 })();
