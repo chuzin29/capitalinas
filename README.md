@@ -46,6 +46,9 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 27/11/2026 (noche, 16)
+- Transición suave al tocar y al soltar la tarjeta (antes saltaba de golpe del movimiento automático al dedo).
+
 ### 27/11/2026 (noche, 15)
 - Fotos de acción de Daniela (#23) y Melody (#7). Falta solo Kenia.
 

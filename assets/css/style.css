@@ -397,3 +397,8 @@ h1, h2 { font-family: var(--font-disp); font-style: italic; font-weight: 900; te
 .pill, .stretch, .icon-btn { transition: transform .25s var(--ease); }
 .lite .ball svg { background: transparent; }
 @media (prefers-reduced-motion: reduce) { .intro { display: none !important; } }
+
+/* transición suave al empezar/soltar el toque (evita el salto brusco) */
+.card.ease .card-in, .card.ease.touch-on .card-in { transition: transform .45s cubic-bezier(.22, .8, .25, 1) !important; }
+.card.ease .face > *, .card.ease .txt > * { transition: transform .45s cubic-bezier(.22, .8, .25, 1); }
+.lb-card.flipping .card-in { transition: transform .8s cubic-bezier(.25, 1, .35, 1) !important; }

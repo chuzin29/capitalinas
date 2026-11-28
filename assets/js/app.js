@@ -121,11 +121,13 @@
   document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
 
   /* ---------- Inclinación 3D con brillo (ratón y dedo) ---------- */
+  function ease(c, ms) { c.classList.add("ease"); clearTimeout(c._et); c._et = setTimeout(function () { c.classList.remove("ease"); }, ms); }
   function tilt(host) {
     var down = false;
     function move(e) {
       var c = e.target.closest(".card"); if (!c || !host.contains(c)) return;
       if (e.pointerType === "touch" && !down) return;
+      if (!c.classList.contains("touch-on")) ease(c, 480);
       var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       c.style.setProperty("--rx", ((0.5 - y) * 26).toFixed(1) + "deg");
       c.style.setProperty("--ry", ((x - 0.5) * 30).toFixed(1) + "deg");
@@ -135,7 +137,7 @@
     }
     function reset(e) {
       down = false;
-      host.querySelectorAll(".card").forEach(function (c) { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); c.style.setProperty("--px", 0); c.style.setProperty("--py", 0); c.classList.remove("touch-on"); });
+      host.querySelectorAll(".card").forEach(function (c) { if (c.classList.contains("touch-on")) ease(c, 800); c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); c.style.setProperty("--px", 0); c.style.setProperty("--py", 0); c.classList.remove("touch-on"); });
     }
     
     host.addEventListener("pointerdown", function (e) { if (e.pointerType === "touch") down = true; move(e); });
@@ -153,6 +155,7 @@
       c.style.setProperty("--rx", ((0.5 - y) * 26).toFixed(1) + "deg"); c.style.setProperty("--ry", ((x - 0.5) * 30).toFixed(1) + "deg");
       c.style.setProperty("--px", ((x - 0.5) * 2).toFixed(2)); c.style.setProperty("--py", ((y - 0.5) * 2).toFixed(2));
       c.style.setProperty("--mx", (x * 100).toFixed(0) + "%"); c.style.setProperty("--my", (y * 100).toFixed(0) + "%");
+      if (!c.classList.contains("touch-on")) ease(c, 480);
       c.classList.add("touch-on"); lastPtr = Date.now();
     });
   }, { passive: true });
