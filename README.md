@@ -56,9 +56,12 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 28/11/2026 (2) · Solo Clausura (Brandon, con Claude)
+- Los perfiles muestran únicamente la temporada Clausura 2026; se quitó cualquier dato de Apertura.
+
 ### 28/11/2026 · Perfil individual de cada jugadora (Brandon, con Claude)
 - Botón «Ver perfil» en el visor de la tarjeta. Cada jugadora tiene su pantalla con su tarjeta, anillos de estadísticas, radar contra el promedio del equipo, su lugar en el equipo (1.º, 2.º…), datos extra y botón para compartir. Enlace directo: `#perfil-<número>` (ej. `.../#perfil-4`).
-- Solo muestra datos del equipo de la jugadora. Campos opcionales en `jugadoras.js`: `ext` (`mpj`, `tce`, `ast`, `reb`, `rec`, `blq`), `ap` (estadísticas de Apertura, solo si fue con el mismo equipo) y `alt` (estatura en cm). Código en `assets/js/perfil.js`.
+- Solo muestra datos del equipo de la jugadora. Campos opcionales en `jugadoras.js`: `ext` (`mpj`, `tce`, `ast`, `reb`, `rec`, `blq`) y `alt` (estatura en cm). Código en `assets/js/perfil.js`.
 
 ### 27/11/2026 (noche, 17)
 - Crédito discreto al final de la página: «creada por chuzin29» con enlace a su perfil de GitHub.
