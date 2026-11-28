@@ -1,12 +1,42 @@
 # Capitalinas BC · U16 Femenino
 
-Página con tarjetas tipo NBA para las jugadoras de Capitalinas BC (Liga de Desarrollo de FESABAL). HTML, CSS y JS sin dependencias.
+Página-regalo con una tarjeta coleccionable (estilo póster NBA) para cada jugadora de Capitalinas BC (Liga de Desarrollo FESABAL, El Salvador). HTML, CSS y JS sin dependencias ni build. Publicada con GitHub Pages: https://chuzin29.github.io/capitalinas/
+
+## Estado actual (27/11/2026)
+
+- Hecho: portada con título y efecto líquido, cinta de nombres, números del equipo, líderes (con foto), 9 tarjetas, visor con 3D (puntero y giroscopio) y giro para ver estadísticas, cierre con escudo e Instagram, modo claro/oscuro, modo ligero para iPhone/iPad.
+- Datos: nombres y estadísticas reales del LDU16F Clausura 2026 de FESABAL (en `assets/js/jugadoras.js`). No inventar datos.
+
+## Pendiente (lo más importante primero)
+
+1. **Fotos originales de las jugadoras.** Las actuales son capturas de pantalla pequeñas. Cuando haya fotos grandes (idealmente verticales, jugadora grande y de cuerpo completo o hasta la cintura):
+   - Guardarlas en `assets/fotos/<nombre>-<apellido>-accion.jpg`, a 720–900 px de ancho máximo (más pesa y Safari en iPhone se queda sin memoria).
+   - En `jugadoras.js` poner `accion: "assets/fotos/..."` y `modo: "foto"` en esa jugadora (la tarjeta usa la foto completa, sin recorte).
+   - Daniela, Kenia y Melody no tienen foto de acción: hoy usan un recorte de la foto del equipo (`daniela-campos.png`, `kenia-coreas.png`, `melody-vanegas.png`). Emily y Kenia no tienen foto en FESABAL.
+   - Fátima y Camila tienen la cabeza muy pegada al borde de arriba; se puede ajustar con el campo opcional `enc` (por ejemplo `enc: "40% 0%"`, la posición del `object-position`).
+2. **Roles y posiciones.** Solo Camila tiene `rol: "Capitana"` (según el póster del club). Las demás dicen «Capitalina» y la posición es «Jugadora». Confirmar con el club antes de poner nada.
+3. **Frases** de cada tarjeta: están escritas a partir de las estadísticas; se pueden cambiar por frases personales de cada jugadora.
+4. Probar en teléfonos reales (Android e iPhone) cada vez que se agregue un efecto.
 
 ## Cómo llenar las tarjetas
 
-Edita solo `assets/js/jugadoras.js`: nombre, número, posición, frase, estadísticas (PJ, PPP, RPP, APP, ROP, TL%) y `foto` (imagen en `assets/fotos/`). Lo que quede en `null` se muestra como «—». Los nombres son del roster de FESABAL; estadísticas del LDU16F Clausura 2026 de FESABAL. Faltan posiciones y fotos.
+Edita solo `assets/js/jugadoras.js`. Campos: `nombre`, `apellido`, `numero`, `posicion`, `foto` (recorte PNG), `accion` (foto de acción JPG), `modo: "foto"` (usa la foto de acción completa), `enc` (encuadre de la foto), `rol`, `frase` y `stats` (PJ, PPP, RPP, APP, ROP, TL%). Lo que quede en `null` se muestra como «—». Usa solo fotos con permiso de la jugadora y de sus padres o tutoras.
 
-Fotos: PNG con fondo transparente en `assets/fotos/`. Usa solo imágenes con permiso de la jugadora y de sus padres o tutoras.
+## Reglas del proyecto (si otra persona o otro Claude sigue el trabajo)
+
+- Contenido en español, sin emojis (solo SVG). No poner créditos de «Claude» ni de dónde se basa el diseño en la página.
+- Cada cambio: subir el número `?v=N` de los `<script>` y `<link>` modificados en `index.html` (si no, los teléfonos guardan la versión vieja) y agregar una entrada arriba de «Cambios (registro)» en el mismo commit.
+- Commits como el dueño: `git -c user.name=chuzin29 -c user.email=chuzin29@users.noreply.github.com commit ...` y `git -c push.negotiate=true push origin main`.
+- Paleta: turquesa del club, negro y hielo (sin naranja). Titulares Barlow Condensed cursiva, texto Instrument Sans, firma en Great Vibes.
+
+## Lecciones técnicas (para no repetir errores)
+
+- **iPhone/Safari se recarga si se gasta mucha memoria.** Por eso: fotos a 720 px, sin filtros SVG en los trazos, reverso sin foto y `html.lite` (se activa por user agent de iPhone/iPad) que quita manchas borrosas, desenfoques, 3D de la lista y efecto líquido. Antes de añadir efectos, probar con `lite`.
+- **`prefers-reduced-motion`:** muchos teléfonos Android lo traen activado y la hoja de estilos apaga las animaciones con `!important`. Nada que sea necesario para ver la página (cortinas, textos que aparecen con animación) debe depender de una animación. La cinta de nombres y el 3D automático se mantienen a propósito.
+- El 3D de la tarjeta necesita `perspective` en la propia `.card`, y las capas (`.txt .fn`, `.ln`, `.bign`, logo) usan `translateZ`; el fondo va dentro de `.bgc` (con `overflow:hidden`) para no romper `preserve-3d`.
+- El bucle de movimiento automático y el puntero/dedo escriben las mismas variables CSS (`--rx --ry --px --py`): si una tarjeta tiene la clase `touch-on` o `flipping`, el bucle no la toca.
+- Recortes automáticos (rembg u2net/isnet) de estas fotos salen con bordes malos; por eso las tarjetas usan la foto completa. No volver a recortar sin fotos de mejor calidad.
+- Probar en local: `python3 -m http.server 8000` y revisar con un navegador (también con `reduced-motion` y con un user agent de iPhone).
 
 ## Probar en local
 
@@ -15,6 +45,9 @@ python3 -m http.server 8000
 ```
 
 ## Cambios (registro)
+
+### 27/11/2026 (noche, 14)
+- README: estado, pendientes (fotos originales, roles, frases), reglas del proyecto y lecciones técnicas para quien siga el trabajo.
 
 ### 27/11/2026 (noche, 13)
 - Arreglo: la cortina de entrada nunca se quedaba quitada en teléfonos con animaciones reducidas; ahora se oculta sola (y se quita a los 2.6 s o al tocar).
