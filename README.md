@@ -16,6 +16,13 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 27/11/2026 (noche, 5)
+- Cinta de nombres nueva: grande, continua (sin saltos) y sigue en movimiento aunque el teléfono tenga animaciones reducidas.
+
+### 27/11/2026 (noche, 4)
+- 3D de verdad: la tarjeta ahora tiene perspectiva propia y cada capa (fondo, foto, logo, nombre, apellido y número) está a distinta profundidad, así se separan al mover el puntero o el celular.
+- Tipografía nueva: titulares Barlow Condensed cursiva y texto Instrument Sans; acento naranja balón.
+
 ### 27/11/2026 (noche, 3)
 - Tarjetas de líderes: la foto ahora es un fondo suave a la derecha y el texto no se monta encima.
 

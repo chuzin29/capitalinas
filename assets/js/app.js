@@ -52,13 +52,13 @@
     var st = STATS.map(function (s) { return "<div><b>" + v(j.stats[s[0]]) + "</b><span>" + s[1] + "</span></div>"; }).join("");
     var num = j.numero == null ? "" : '<span class="x3d bign" data-t="#' + esc(j.numero) + '">#' + esc(j.numero) + "</span>";
     return '<div class="card-in">' +
-      '<div class="face front">' + ghostImg + STRK + '<div class="shade"></div>' + cut + LOGO +
+      '<div class="face front"><div class="bgc">' + ghostImg + STRK + '<div class="shade"></div>' + (j.modo === "foto" ? cut : "") + '</div>' + (j.modo === "foto" ? "" : cut) + LOGO +
         '<div class="tr">CAPITALINAS</div>' +
         '<div class="txt"><span class="fn">' + esc(j.nombre) + '</span><span class="x3d ln" data-t="' + ap + '" style="font-size:' + fs + 'cqw">' + ap + "</span>" + num + "</div>" +
         '<div class="role"><i></i>' + (rol === "Capitana" ? CROWN : "") + "<b>" + esc(rol) + "</b><i></i></div>" +
         '<div class="bl">CAPITALINAS<br><small>BASKETBALL CLUB</small></div><div class="br">Juntas Somos Más</div>' +
         '<div class="foil"></div></div>' +
-      '<div class="face back">' + ghostImg + STRK + '<div class="shade"></div>' +
+      '<div class="face back"><div class="bgc">' + ghostImg + STRK + '<div class="shade"></div></div>' +
         '<div class="bk"><img class="logo-s" src="assets/logo.png" alt="" draggable="false"><small>' + esc(E.temporada) + '</small><span class="fn">' + esc(j.nombre) + '</span><span class="x3d ln" data-t="' + ap + '">' + ap + '</span>' +
         '<div class="sg">' + st + '</div><p class="quote">“' + esc(j.frase) + '”</p></div><div class="foil"></div></div>' +
       "</div>";
@@ -75,8 +75,8 @@
 
   /* ---------- Cinta, números y líderes ---------- */
   var STAR = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>';
-  var names = J.map(function (j) { return esc(j.nombre + " " + j.apellido); }).join(" <i>"+STAR+"</i> ") + " <i>"+STAR+"</i> ";
-  $("#marquee").innerHTML = '<span>' + names + '</span><span>' + names + "</span>";
+  var names = J.map(function (j) { return '<b>' + esc(j.nombre) + ' <em>' + esc(j.apellido) + '</em></b><i>' + STAR + '</i>'; }).join("");
+  $("#marquee").innerHTML = '<div class="mq">' + names + '</div><div class="mq">' + names + '</div>';
   $("#temp1").textContent = E.temporada;
   var totalPts = J.reduce(function (a, j) { return a + (j.stats.pts || 0); }, 0);
   var counters = [[$("#nJug"), J.length, 0], [$("#nPts"), totalPts, 0]];

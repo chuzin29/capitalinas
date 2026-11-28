@@ -259,3 +259,54 @@ body.lb-on { overflow: hidden; }
 .tile > div { text-shadow: none; }
 .tile > div p { font-size: 1rem; line-height: 1.2; margin: 6px 0 2px; }
 .tile b { font-size: clamp(2.2rem, 9vw, 4rem); }
+
+/* ====== v11: capas con profundidad real + tipografía de marcador ====== */
+:root { --font-ui: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --font-disp: "Barlow Condensed", "Arial Narrow", Impact, sans-serif; --ball: 255 122 47; }
+/* la perspectiva debe estar en la propia tarjeta, si no el 3D se aplana */
+.card { perspective: 760px; }
+.face { overflow: visible; transform-style: preserve-3d; }
+.face > * { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.bgc { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; transform: translateZ(0); background: radial-gradient(90% 60% at 70% 38%, #0d2d35 0%, #061419 55%, #030b0e 100%); }
+.bgc > * { pointer-events: none; }
+.txt { transform-style: preserve-3d; }
+.cut:not(.photo) { transform: translate3d(calc(var(--px, 0) * 6cqw), calc(var(--py, 0) * 2cqw), 9cqw) scale(1.02); }
+.logo-tl { transform: translate3d(calc(var(--px, 0) * 3cqw), calc(var(--py, 0) * 2cqw), 16cqw); }
+.tr { transform: translate3d(calc(var(--px, 0) * 3cqw), 0, 7cqw); }
+.txt { transform: translate3d(calc(var(--px, 0) * 4cqw), calc(var(--py, 0) * 2cqw), 0); }
+.txt .fn { transform: translate3d(calc(var(--px, 0) * 3cqw), 0, 14cqw); }
+.txt .ln { transform: translate3d(calc(var(--px, 0) * 5cqw), calc(var(--py, 0) * 1cqw), 22cqw); }
+.txt .bign { transform: translate3d(calc(var(--px, 0) * 8cqw), calc(var(--py, 0) * 2cqw), 36cqw); }
+.role { transform: translate3d(calc(var(--px, 0) * 3cqw), 0, 10cqw); }
+.bl, .br { transform: translateZ(8cqw); }
+.bk { transform-style: preserve-3d; }
+.bk > * { transform: translateZ(10cqw); }
+.bk .ln { transform: translateZ(18cqw); }
+.bk .sg { transform: translateZ(14cqw); }
+.bk .logo-s { transform: translateZ(22cqw); }
+.foil { transform: translateZ(40cqw); }
+.cards .card:hover, .cards .card:active { transform: none; filter: none; }
+.cards .card:hover .card-in { scale: 1.04; }
+.card-in { transition: transform .5s var(--spring), scale .5s var(--spring); }
+.card.touch-on .card-in { transition: transform .08s linear, scale .3s var(--spring); }
+
+/* tipografía: titulares tipo marcador, cuerpo limpio */
+h1, h2 { font-family: var(--font-disp); font-style: italic; font-weight: 900; text-transform: uppercase; letter-spacing: -.01em; line-height: .92; }
+.hero h1 { font-size: clamp(4rem, 19vw, 11rem); line-height: .86; letter-spacing: -.015em; }
+.block h2, .about h2 { font-size: clamp(2.6rem, 9vw, 5rem); }
+.num-tile b, .tile b { font-family: var(--font-disp); font-style: italic; font-weight: 900; letter-spacing: 0; }
+.tile p, .brand-text { font-weight: 700; letter-spacing: -.01em; }
+.eyebrow { font-size: .9rem; font-weight: 700; letter-spacing: .01em; color: rgb(var(--ball)); }
+.link-more { color: rgb(var(--ball)); font-weight: 600; }
+.lead { font-size: clamp(1.05rem, 2.2vw, 1.25rem); max-width: 34rem; text-wrap: pretty; }
+.gradient-text { background: none; animation: none; -webkit-text-fill-color: initial; }
+.gradient-text .w { background: linear-gradient(100deg, hsl(var(--primary)), hsl(var(--accent)), hsl(190 95% 70%), hsl(var(--primary))); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: wIn .9s var(--spring) forwards, shimmer 6s linear infinite; animation-delay: calc(var(--k) * .09s + .1s), 0s; }
+
+/* ====== cinta de nombres v2: continua, grande y siempre en movimiento ====== */
+.marquee { padding: 18px 0; margin-top: 40px; border-block: 0; background: hsl(var(--primary) / .1); transform: skewY(-1.2deg); }
+.marquee-in { display: flex; width: max-content; gap: 0; animation: mqx 32s linear infinite !important; font-family: var(--font-disp); font-style: italic; font-weight: 900; text-transform: uppercase; letter-spacing: 0; font-size: clamp(2rem, 7vw, 3.4rem); line-height: 1; color: hsl(var(--foreground)); }
+.mq { display: flex; flex: none; align-items: center; }
+.mq b { font-weight: 900; padding: 0 .35em; }
+.mq b em { font-style: italic; color: transparent; -webkit-text-stroke: 1.5px hsl(var(--primary)); }
+.mq i { display: inline-flex; color: rgb(var(--ball)); font-size: .6em; }
+@keyframes mqx { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee-in { animation: mqx 70s linear infinite !important; } }
