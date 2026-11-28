@@ -518,3 +518,6 @@ h1, h2 { font-family: var(--font-disp); font-style: italic; font-weight: 900; te
 @keyframes mvpIn { from { opacity: 0; transform: translate3d(0, 40px, 0) scale(.85) rotate(-4deg); } }
 @media (min-width: 860px) { .mvp { grid-template-columns: auto 1fr; justify-items: start; gap: 56px; padding: 40px; align-items: center; } .mvp-info { justify-items: start; text-align: left; } .mvp-card { width: 290px; } }
 .lite .mvp-ring, .lite .mvp-crown { animation: none; }
+
+.tile .big-ph.t0, .tile .big-ph.t1 { width: 34% !important; }
+.tile .big-ph.t1 { right: 30% !important; }
