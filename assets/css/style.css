@@ -396,3 +396,4 @@ h1, h2 { font-family: var(--font-disp); font-style: italic; font-weight: 900; te
 .hero h1, .hero-stage { will-change: transform; }
 .pill, .stretch, .icon-btn { transition: transform .25s var(--ease); }
 .lite .ball svg { background: transparent; }
+@media (prefers-reduced-motion: reduce) { .intro { display: none !important; } }

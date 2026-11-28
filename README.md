@@ -16,6 +16,9 @@ python3 -m http.server 8000
 
 ## Cambios (registro)
 
+### 27/11/2026 (noche, 13)
+- Arreglo: la cortina de entrada nunca se quedaba quitada en teléfonos con animaciones reducidas; ahora se oculta sola (y se quita a los 2.6 s o al tocar).
+
 ### 27/11/2026 (noche, 12)
 - Animaciones nuevas (solo transform y opacidad, ligeras): cortina de entrada con el escudo, pelota que rueda con el scroll, segunda cinta en sentido contrario, paralaje de la portada, cursor con estela y botones magnéticos (solo con ratón).
 
