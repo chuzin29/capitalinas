@@ -41,3 +41,8 @@ window.JUGADORAS = [
     frase: "3.5 robadas por juego: nada se le escapa.",
     stats: { pj: 6, pts: 22, ppp: 3.67, rpp: 3.5, app: 1.17, rop: 3.5, tl: 42.86 } }
 ];
+
+/* Jugadora de la semana (MVP del juego). Regla: mayor eficiencia (Ef) del juego; desempata más puntos. */
+window.SEMANAS = [
+  { juego: 6, mvp: 30, rival: "Fusalmo 16F", marcador: "29 - 20", linea: { pts: 8, reb: 2, ast: 0, rec: 0, ef: 10 }, podio: [{ num: 30, ef: 10 }, { num: 4, ef: 9 }, { num: 7, ef: 7 }] }
+];

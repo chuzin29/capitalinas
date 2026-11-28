@@ -57,6 +57,7 @@ python3 -m http.server 8000
 ```
 
 ## Cambios (registro)
+- Jugadora de la semana, juego 6 (29-20 vs Fusalmo 16F): Iris Morán #30 (Ef 10; 8 pts, 2 reb). Podio: Iris 10, Camila 9, Melody 7. Datos tomados del box score del juego. Falta el juego 7 (mañana).
 
 ### 28/11/2026 (6) · Jugadora de la semana
 - Nueva sección «La jugadora de la semana» (MVP del juego por eficiencia) con su tarjeta, números del partido y podio top 3. Código: `assets/js/semana.js`, datos: `window.SEMANAS`. Sin datos todavía: aparecerá con la próxima captura de la tabla del equipo (la tabla actual del `jugadoras.js` es la base).
