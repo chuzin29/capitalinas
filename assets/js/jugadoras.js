@@ -45,5 +45,5 @@ window.JUGADORAS = [
 /* Jugadora de la semana (MVP del juego). Regla: mayor eficiencia (Ef) del juego; desempata más puntos. */
 window.SEMANAS = [
   { juego: 6, mvp: 30, rival: "Fusalmo 16F", marcador: "29 - 20", linea: { pts: 8, reb: 2, ast: 0, rec: 0, ef: 10 }, podio: [{ num: 30, ef: 10 }, { num: 4, ef: 9 }, { num: 7, ef: 7 }] },
-  { juego: 7, mvp: 4, rival: "On Fire 16F", marcador: "62 - 9", linea: { pts: 13, reb: 7, ast: 2, rec: 5, ef: 21 }, podio: [{ num: 4, ef: 21 }, { num: 77, ef: 17 }, { num: 11, ef: 16 }] }
+  { juego: 7, mvp: 4, rival: "On Fire 16F", marcador: "62 - 9", linea: { pts: 13, reb: 7, ast: 2, rec: 5, ef: 21 }, podio: [{ num: 4, ef: 21 }, { num: 77, ef: 17, linea: { pts: 14, reb: 5, ast: 1, rec: 2 } }, { num: 11, ef: 16, linea: { pts: 6, reb: 6, ast: 2, rec: 5 } }] }
 ];
