@@ -151,3 +151,6 @@ python3 -m http.server 8000
 ### 26/11/2026 · Primera versión
 - Estructura inicial: `index.html`, `assets/css/style.css`, `assets/js/app.js`, `assets/js/jugadoras.js`.
 - Pendiente: roster real, estadísticas oficiales de FESABAL, fotos y frases.
+
+## Derechos de autor
+© 2026 chuzin29. Todos los derechos reservados (ver `LICENSE`). Aparece en el pie de la página y en las etiquetas meta. No quitarlo ni cambiarlo.
