@@ -63,22 +63,34 @@
   function distintivo(c, W, y, tx) {
     c.font = "800 38px " + UI; var mw = c.measureText(tx).width + 120, mx0 = (W - mw) / 2; rr(c, mx0, y, mw, 82, 41); var mg = c.createLinearGradient(mx0, 0, mx0 + mw, 0); mg.addColorStop(0, hsl("--accent", 1, 6)); mg.addColorStop(1, hsl("--primary", 1, 0)); c.fillStyle = mg; c.fill(); c.fillStyle = ON(); c.textAlign = "center"; c.fillText(tx, W / 2 + 26, y + 55); corona(c, mx0 + 48, y + 42, 1);
   }
-  function pie(c, W, y, titulo, sub) {
-    c.textAlign = "center"; c.fillStyle = "#fff"; c.font = "800 74px " + UI; c.fillText(titulo, W / 2, y + 130);
+  function pie(c, W, y, sub) {
+    /* enlace de la página */
+    var web = (location.host + location.pathname).replace(/index\.html$/, "").replace(/\/$/, ""), fz = 60;
+    c.textAlign = "center"; c.font = "800 " + fz + "px " + UI; while (c.measureText(web).width > W - 180 && fz > 28) { fz -= 2; c.font = "800 " + fz + "px " + UI; }
+    var lw = c.measureText(web).width + 80; rr(c, (W - lw) / 2, y + 58, lw, 92, 46); c.fillStyle = hsl("--accent", .22); c.fill(); c.lineWidth = 3; c.strokeStyle = hsl("--accent", 1, 10); c.stroke();
+    c.fillStyle = "#fff"; c.textBaseline = "middle"; c.fillText(web, W / 2, y + 106); c.textBaseline = "alphabetic";
     c.fillStyle = "rgba(255,255,255,.75)"; c.font = "500 36px " + UI; c.fillText(sub, W / 2, y + 192);
     c.strokeStyle = hsl("--accent", 1, 10); c.lineWidth = 9; c.lineCap = "round"; c.lineJoin = "round"; [0, 34].forEach(function (o) { c.globalAlpha = o ? .45 : 1; c.beginPath(); c.moveTo(W / 2 - 34, y + 240 + o); c.lineTo(W / 2, y + 272 + o); c.lineTo(W / 2 + 34, y + 240 + o); c.stroke(); }); c.globalAlpha = 1;
   }
+  /* ---------- Adornos para los espacios vacíos ---------- */
+  function estrella(c, x, y, r, a) { c.save(); c.globalAlpha = a; c.fillStyle = hsl("--accent", 1, 18); c.shadowColor = hsl("--accent", 1); c.shadowBlur = r; c.beginPath(); c.moveTo(x, y - r); c.quadraticCurveTo(x, y, x + r, y); c.quadraticCurveTo(x, y, x, y + r); c.quadraticCurveTo(x, y, x - r, y); c.quadraticCurveTo(x, y, x, y - r); c.fill(); c.restore(); }
+  function balon(c, x, y, r, a) { c.save(); c.globalAlpha = a; c.translate(x, y); c.rotate(-.35); c.strokeStyle = hsl("--accent", 1, 10); c.lineWidth = Math.max(3, r / 14); c.beginPath(); c.arc(0, 0, r, 0, 7); c.moveTo(-r, 0); c.lineTo(r, 0); c.moveTo(0, -r); c.lineTo(0, r); c.stroke(); [-1, 1].forEach(function (d) { c.beginPath(); c.moveTo(d * r * .7, -r * .714); c.quadraticCurveTo(d * r * .15, 0, d * r * .7, r * .714); c.stroke(); }); c.restore(); }
+  function lema(c, x, y, fz) { c.textAlign = "center"; c.fillStyle = hsl("--accent", 1, 14); c.font = "400 " + fz + "px 'Great Vibes',cursive"; c.fillText("Juntas Somos Más", x, y); }
+  function dato(c, x, y, arriba, grande, abajo) { rr(c, x - 125, y, 250, 220, 30); c.fillStyle = "rgba(3,8,14,.6)"; c.fill(); c.lineWidth = 3; c.strokeStyle = hsl("--accent", .7); c.stroke(); c.textAlign = "center"; c.fillStyle = hsl("--accent", 1, 12); c.font = "800 26px " + UI; c.fillText(arriba, x, y + 48, 226); c.fillStyle = "#fff"; c.font = "italic 900 110px " + DISP; c.fillText(grande, x, y + 148, 226); c.font = "700 24px " + UI; c.fillText(abajo, x, y + 190, 226); }
   function lienzo() { var cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1920; return cv; }
   function foto(j) { return img(j.modo === "foto" ? j.accion : (j.accion || j.foto)); }
   async function dibujar(j, esMvp) {
-    try { await document.fonts.ready; } catch (e) {}
+    try { await document.fonts.load("80px 'Great Vibes'"); await document.fonts.ready; } catch (e) {}
     var cv = lienzo(), c = cv.getContext("2d"), W = cv.width, H = cv.height;
     var ph = await foto(j), logo = await img("assets/logo.png");
     var mvp = esMvp ? ultimoMvp(j) : null, Y = mvp ? 330 : 270;
     fondo(c, W, H, j.apellido.toUpperCase());
     tarjeta(c, j, ph, logo, 100, Y, false, mvp);
     if (mvp) distintivo(c, W, 190, "MVP · JUEGO " + mvp.juego);
-    pie(c, W, Y + 1180, "Mira mi tarjeta", mvp ? "vs " + (mvp.rival || "") + (mvp.marcador ? " · " + mvp.marcador : "") : (EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""));
+    lema(c, W / 2, mvp ? 135 : 180, 96);
+    [[130, 110, 30, .9], [215, 205, 15, .6], [945, 130, 34, .9], [865, 230, 16, .6], [55, 620, 18, .7], [1028, 900, 22, .7]].forEach(function (s) { estrella(c, s[0], s[1], s[2], s[3]); });
+    balon(c, 115, Y + 1330, 62, .5); balon(c, 965, Y + 1330, 62, .5);
+    pie(c, W, Y + 1180, mvp ? "vs " + (mvp.rival || "") + (mvp.marcador ? " · " + mvp.marcador : "") : (EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""));
     return cv;
   }
   /* ---------- Podio: las 3 MVP del juego, la número 1 al centro ---------- */
@@ -87,7 +99,7 @@
   }
   function nombrePodio(n) { return n > 2 ? "Triplete galáctico" : "Dupla galáctica"; }
   async function dibujarPodio(s) {
-    try { await document.fonts.ready; } catch (e) {}
+    try { await document.fonts.load("80px 'Great Vibes'"); await document.fonts.ready; } catch (e) {}
     var cv = lienzo(), c = cv.getContext("2d"), W = cv.width, H = cv.height, g = podioDe(s), logo = await img("assets/logo.png");
     var fotos = await Promise.all(g.map(function (m) { return foto(m.j); }));
     fondo(c, W, H, "PODIO");
@@ -118,7 +130,14 @@
       c.font = "800 " + (uno ? 38 : 30) + "px " + UI; c.fillText("EF " + m.ef + (uno ? " · MVP" : ""), mid, p.top + (uno ? 188 : 142));
       var l = m.linea; if (l) { c.font = "700 " + (uno ? 30 : 23) + "px " + UI; c.fillText(l.pts + " PTS · " + l.reb + " REB", mid, p.top + (uno ? 250 : 184), bw - 24); c.fillText(l.ast + " AST · " + l.rec + " ROB", mid, p.top + (uno ? 294 : 218), bw - 24); }
     });
-    pie(c, W, 1612, "Mira el podio", (EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""));
+    /* datos a los lados de la corona */
+    if (pts && pts.length === 2) { var dif = pts[0] - pts[1]; dato(c, 162, 650, dif > 0 ? "VICTORIA" : "DIFERENCIA", (dif > 0 ? "+" : "") + dif, "puntos de diferencia"); }
+    var suma = g.every(function (m) { return m.linea; });
+    dato(c, 918, 650, g.length > 2 ? "LAS TRES" : "LAS DOS", String(g.reduce(function (t, m) { return t + (suma ? m.linea.pts : m.ef); }, 0)), suma ? "puntos juntas" : "de eficiencia juntas");
+    [[105, 100, 22, .8], [985, 105, 28, .9], [160, 360, 34, .9], [920, 330, 22, .7], [95, 520, 16, .6], [990, 500, 30, .8], [235, 930, 20, .8], [850, 945, 14, .7]].forEach(function (s) { estrella(c, s[0], s[1], s[2], s[3]); });
+    lema(c, W / 2, 90, 64);
+    balon(c, W / 2, 1610 - 20, 30, .7);
+    pie(c, W, 1612, (EQ.categoria || "").split(" · ")[0] + " · " + (EQ.temporada || ""));
     return cv;
   }
   var btn = document.createElement("button"); btn.className = "pf-btn"; btn.id = "pfStory"; btn.type = "button"; btn.setAttribute("aria-label", "Compartir en historias"); btn.title = "Compartir en historias";
