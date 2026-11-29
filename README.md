@@ -187,3 +187,5 @@ python3 -m http.server 8000
 - Compartir en historias: si la jugadora fue MVP, ofrece elegir tarjeta MVP (linea del juego) o tarjeta normal.
 
 - Triplete galactico: la seccion de MVP muestra siempre el top 3 del podio (1.o MVP al centro). Para ver puntos/rebotes/asistencias/robadas de la 2.a y 3.a, agrega `linea: { pts, reb, ast, rec }` a sus entradas del podio.
+
+- Podio en historias: boton «Compartir podio» en la seccion MVP (y opcion en el perfil de la MVP) que crea una imagen 1080×1920 con las 3 primeras del podio (1.a al centro) y el marcador del juego (`assets/js/historia.js`). En `marcador` va primero el de Capitalinas.
