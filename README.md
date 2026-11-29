@@ -26,10 +26,9 @@ Página-regalo con una tarjeta coleccionable (estilo póster NBA) para cada juga
 ## Panel de admin (`/admin`)
 Editor para cambiar jugadores, estadísticas, frases, fotos y MVP sin tocar el código. Solo entra la cuenta de Google del administrador (`ADMIN_EMAIL`). Al guardar, una función de Vercel (`api/`) sube el cambio al repo de GitHub y Vercel republica en menos de un minuto. No usa base de datos: los datos siguen en `assets/js/jugadoras.js`, con historial en GitHub.
 
-**Importante:** esta página está en GitHub Pages, que no puede correr funciones. Hay que importar el repositorio en Vercel (vercel.com → Add New → Project → elegir `chuzin29/capitalinas`, plan gratis) antes de usar el panel.
 
 **Configuración (una sola vez):**
-1. **Google:** Google Cloud Console → APIs y servicios → Pantalla de consentimiento (externa; agregar el correo del admin como usuario de prueba) → Credenciales → Crear ID de cliente OAuth → «Aplicación web». En «Orígenes de JavaScript autorizados» poner la dirección de la página (ej. `la dirección de Vercel de esta página`). Copiar el ID de cliente.
+1. **Google:** Google Cloud Console → APIs y servicios → Pantalla de consentimiento (externa; agregar el correo del admin como usuario de prueba) → Credenciales → Crear ID de cliente OAuth → «Aplicación web». En «Orígenes de JavaScript autorizados» poner la dirección de la página (ej. `la dirección de Vercel de la página`). Copiar el ID de cliente.
 2. **GitHub:** Settings → Developer settings → Personal access tokens → Fine-grained. Solo este repositorio; permiso **Contents: Read and write**. Copiar el token (vence: renovarlo antes).
 3. **Vercel:** Project → Settings → Environment Variables:
    - `GOOGLE_CLIENT_ID` = el ID de cliente
