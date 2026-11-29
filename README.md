@@ -185,3 +185,5 @@ python3 -m http.server 8000
 - Jugadora de la semana 7: Camila #4 (Ef 21) vs On Fire 16F, 62-9. Estadisticas del juego 7 sumadas al acumulado (TL% estimado con fracciones minimas; verificar en FESABAL).
 
 - Compartir en historias: si la jugadora fue MVP, ofrece elegir tarjeta MVP (linea del juego) o tarjeta normal.
+
+- Dupla/triplete galactico: si varias jugadoras empatan en eficiencia, agrega en SEMANAS del juego `tambien: [{ mvp: NUMERO, linea: { pts, reb, ast, rec, ef } }]` (la principal queda en mvp/linea). La pagina muestra cada una en su tarjeta con animacion y la historia dice DUPLA o TRIPLETE GALACTICO.
