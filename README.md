@@ -191,3 +191,5 @@ python3 -m http.server 8000
 - Podio en historias: boton «Compartir podio» en la seccion MVP (y opcion en el perfil de la MVP) que crea una imagen 1080×1920 con las 3 primeras del podio (1.a al centro) y el marcador del juego (`assets/js/historia.js`). En `marcador` va primero el de Capitalinas.
 - Historias: en vez de «Mira mi tarjeta» sale el enlace de la pagina; adornos (lema, estrellas, balones y datos del partido en el podio).
 - Corona de MVP nueva (4 picos con bolitas sobre un balon), en la pagina y en las historias.
+
+- Perfil: seccion "Su juego se parece al de..." (WNBA y NBA) por estilo con promedios aproximados (assets/js/parecido.js). Solo en Capitalinas por ahora; copiar a las otras si gusta.
