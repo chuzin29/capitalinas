@@ -26,6 +26,6 @@
   window.PARECIDO = function (j) {
     var v = vec(j); if (!v) return null;
     var A = (window.JUGADORAS || []).map(vec).filter(Boolean), u = rel(v, media(A));
-    return { wnba: mejor(PW, u), nba: mejor(PN, u) };
+    return { wnba: (window.EQUIPO || {}).genero === "m" ? null : mejor(PW, u), nba: mejor(PN, u) };
   };
 })();

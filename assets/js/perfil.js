@@ -60,8 +60,9 @@
   }
   function parecido(j) {
     var P = window.PARECIDO && window.PARECIDO(j); if (!P) return "";
-    function card(liga, x, k) { return '<div class="pf-sim-c"><span class="pf-sim-l">' + liga + '</span><b class="pf-sim-n">' + esc(x.nombre) + '</b><span class="pf-bar"><i style="--w:' + (x.pct / 100).toFixed(3) + '"></i></span><em class="pf-sim-p">' + x.pct + '% de afinidad de estilo</em><p>' + (x.por.length ? "Se parecen en " + x.por.join(" y ") + "." : "Estilo de juego parecido.") + '</p></div>'; }
-    return '<section class="pf-sec pf-sim" style="--k:9"><h3>Su juego se parece al de…</h3><div class="pf-sim-g">' + card("WNBA", P.wnba) + card("NBA", P.nba) + '</div><p class="pf-note">Comparación de estilo con promedios aproximados, solo por diversión: no mide nivel.</p></section>';
+    function ini(n) { return n.split(" ").map(function (w) { return w[0]; }).slice(0, 2).join(""); }
+    function card(liga, x) { return '<div class="pf-sim-c"><span class="pf-sim-av" aria-hidden="true"><svg viewBox="0 0 48 48" width="100%" height="100%"><circle cx="24" cy="24" r="23" fill="currentColor" opacity=".16"/><path d="M4 24h40M24 1v46M9 8c9 7 9 25 0 32M39 8c-9 7-9 25 0 32" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".4"/></svg><b>' + esc(ini(x.nombre)) + '</b></span><div class="pf-sim-t"><span class="pf-sim-l">' + liga + '</span><b class="pf-sim-n">' + esc(x.nombre) + '</b><span class="pf-bar"><i style="--w:' + (x.pct / 100).toFixed(3) + '"></i></span><em class="pf-sim-p">' + x.pct + '% de afinidad de estilo</em><p>' + (x.por.length ? "Se parecen en " + x.por.join(" y ") + "." : "Estilo de juego parecido.") + '</p></div></div>'; }
+    return '<section class="pf-sec pf-sim" style="--k:9"><h3>Su juego se parece al de…</h3><div class="pf-sim-g' + (P.wnba ? "" : " uno") + '">' + (P.wnba ? card("WNBA", P.wnba) : "") + card("NBA", P.nba) + '</div><p class="pf-note">Comparación de estilo con promedios aproximados, solo por diversión: no mide nivel.</p></section>';
   }
   function chips(j) {
     var out = [];
