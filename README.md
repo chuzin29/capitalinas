@@ -195,3 +195,5 @@ python3 -m http.server 8000
 - Perfil: seccion "Su juego se parece al de..." (WNBA y NBA) por estilo con promedios aproximados (assets/js/parecido.js). Solo en Capitalinas por ahora; copiar a las otras si gusta.
 
 - Perfil: seccion "Su juego se parece al de..." (parecido.js). En Fusalmo 14M solo jugadores NBA. Sin fotos de profesionales (no se descargan fotos de figuras publicas): iniciales sobre un balon.
+
+- Nueva seccion "Arma tu quinteto" (assets/js/quinteto.js): elige 5 jugadoras en la cancha, potencial % del maximo, mejor quinteto/al azar y enlace compartible (#quinteto=4-7-10-11-77). Solo Capitalinas por ahora.
