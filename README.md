@@ -199,3 +199,5 @@ python3 -m http.server 8000
 - Nueva seccion "Arma tu quinteto" (assets/js/quinteto.js): elige 5 jugadoras en la cancha, potencial % del maximo, mejor quinteto/al azar y enlace compartible (#quinteto=4-7-10-11-77). Solo Capitalinas por ahora.
 
 - Nueva seccion "Duos" (assets/js/duos.js): top 3 duplas con mas quimica (complemento de estadisticas + eficiencia + +/-) y selector de cualquier dupla. Estimado con stats individuales (FESABAL no da minutos juntas). Solo Capitalinas.
+
+- Duos: ahora incluye tapones y "mejor duo por categoria" (anotacion, rebotes, pase, defensa). Fusalmo usa jugadores/jugadoras segun el equipo.
