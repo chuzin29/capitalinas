@@ -201,3 +201,5 @@ python3 -m http.server 8000
 - Nueva seccion "Duos" (assets/js/duos.js): top 3 duplas con mas quimica (complemento de estadisticas + eficiencia + +/-) y selector de cualquier dupla. Estimado con stats individuales (FESABAL no da minutos juntas). Solo Capitalinas.
 
 - Duos: ahora incluye tapones y "mejor duo por categoria" (anotacion, rebotes, pase, defensa). Fusalmo usa jugadores/jugadoras segun el equipo.
+
+- Juego 8 (Capitalinas 48-57 Masferrer 16F): estadisticas sumadas, MVP Camila (Ef 16). TL% estimado. La columna PER de FESABAL son juegos perdidos: ahora se muestra como "Juegos perdidos".
