@@ -15,7 +15,7 @@ window.EQUIPO = {
 window.JUGADORAS = [
   { nombre: "Camila", apellido: "Espinoza", numero: 4, posicion: "Jugadora", ext: { mpj: "31:57", ast: 31, reb: 36, rec: 29, blq: 1, tri: 1, ef: 99, pm: 207, per: 2 }, foto: "assets/fotos/camila-espinoza-cut.png", accion: "assets/fotos/camila-espinoza-accion.jpg", modo: "foto", rol: "Capitana",
     frase: "Líder en asistencias del equipo: 3.88 por juego. Siempre ve a sus compañeras.",
-    stats: { pj: 8, pts: 80, ppp: 10, rpp: 4.5, app: 3.88, rop: 3.62, tl: 55.56 } },
+    stats: { pj: 8, pts: 80, ppp: 10, rpp: 4.5, app: 3.88, rop: 3.63, tl: 55.56 } },
   { nombre: "Daniela", apellido: "Campos", numero: 23, posicion: "Jugadora", ext: { mpj: "24:08", ast: 17, reb: 10, rec: 18, blq: 4, tri: 2, ef: 38, pm: 138, per: 2 }, foto: "assets/fotos/daniela-campos.png", accion: "assets/fotos/daniela-campos-accion.jpg", modo: "foto",
     frase: "Su entrega en cada juego se siente en toda la cancha.",
     stats: { pj: 8, pts: 49, ppp: 6.12, rpp: 1.25, app: 2.12, rop: 2.25, tl: 25 } },
@@ -38,8 +38,8 @@ window.JUGADORAS = [
     frase: "Reina de los rebotes: 5.5 por juego.",
     stats: { pj: 8, pts: 60, ppp: 7.5, rpp: 5.5, app: 0.88, rop: 1.88, tl: 30.77 } },
   { nombre: "Valeria", apellido: "Pérez", numero: 10, posicion: "Jugadora", ext: { mpj: "26:53", ast: 12, reb: 24, rec: 29, blq: 1, tri: 1, ef: 45, pm: 171, per: 2 }, foto: "assets/fotos/valeria-perez-cut.png", accion: "assets/fotos/valeria-perez-accion.jpg", modo: "foto",
-    frase: "3.62 robadas por juego: nada se le escapa.",
-    stats: { pj: 8, pts: 24, ppp: 3, rpp: 3, app: 1.5, rop: 3.62, tl: 42.86 } }
+    frase: "3.63 robadas por juego: nada se le escapa.",
+    stats: { pj: 8, pts: 24, ppp: 3, rpp: 3, app: 1.5, rop: 3.63, tl: 42.86 } }
 ];
 
 /* Jugadora de la semana (MVP del juego). Regla: mayor eficiencia (Ef) del juego; desempata más puntos. */
