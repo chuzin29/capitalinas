@@ -41,7 +41,9 @@
   });
   function say(t) { toast.textContent = t; toast.classList.add("on"); clearTimeout(say.t); say.t = setTimeout(function () { toast.classList.remove("on"); }, 2200); }
   function ef(j) { return j.ext && j.stats.pj ? j.ext.ef / j.stats.pj : 0; }
-  sec.querySelector("#qnBest").addEventListener("click", function () { var o = J.map(function (j, i) { return i; }).sort(function (a, b) { return ef(J[b]) - ef(J[a]); }).slice(0, 5); sel = []; o.forEach(function (i, n) { setTimeout(function () { sel.push(i); paint(n); }, reduce ? 0 : n * 140); }); });
+  function potOf(c) { var t = M.map(function (m) { return c.reduce(function (a, i) { return a + m[2](J[i]); }, 0); }); return t.reduce(function (a, v, k) { return a + Math.min(1, v / best[k]); }, 0) / M.length; }
+  function mejor5() { var top = null, n = J.length; (function rec(st, c) { if (c.length === 5) { var p = potOf(c), e = c.reduce(function (a, i) { return a + ef(J[i]); }, 0); if (!top || p > top.p + 1e-9 || (Math.abs(p - top.p) <= 1e-9 && e > top.e)) top = { c: c.slice(), p: p, e: e }; return; } for (var i = st; i < n; i++) { c.push(i); rec(i + 1, c); c.pop(); } })(0, []); return top.c.sort(function (a, b) { return ef(J[b]) - ef(J[a]); }); }
+  sec.querySelector("#qnBest").addEventListener("click", function () { var o = mejor5(); sel = []; o.forEach(function (i, n) { setTimeout(function () { sel.push(i); paint(n); }, reduce ? 0 : n * 140); }); });
   sec.querySelector("#qnRand").addEventListener("click", function () { var o = J.map(function (j, i) { return i; }).sort(function () { return Math.random() - .5; }).slice(0, 5); sel = []; o.forEach(function (i, n) { setTimeout(function () { sel.push(i); paint(n); }, reduce ? 0 : n * 140); }); });
   sec.querySelector("#qnClr").addEventListener("click", function () { sel = []; paint(); });
   sec.querySelector("#qnLink").addEventListener("click", function () {
