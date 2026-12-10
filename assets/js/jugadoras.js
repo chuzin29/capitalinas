@@ -44,6 +44,11 @@ window.JUGADORAS = [
 
 /* Jugadora de la semana (MVP del juego). Regla: mayor eficiencia (Ef) del juego; desempata más puntos. */
 window.SEMANAS = [
+  { juego: 1, mvp: 11, rival: "Santanecos 16F", marcador: "67 - 14", linea: { pts: 14, reb: 7, ast: 3, rec: 5, ef: 22 }, podio: [{ num: 11, ef: 22 }, { num: 77, ef: 17, linea: { pts: 14, reb: 3, ast: 3, rec: 5 } }, { num: 4, ef: 15, linea: { pts: 6, reb: 3, ast: 4, rec: 7 } }] },
+  { juego: 2, mvp: 77, rival: "Col. San Fco de Asís 16F", marcador: "56 - 13", linea: { pts: 13, reb: 2, ast: 5, rec: 6, ef: 19 }, podio: [{ num: 77, ef: 19 }, { num: 23, ef: 13, linea: { pts: 11, reb: 2, ast: 1, rec: 3 } }, { num: 11, ef: 9, linea: { pts: 8, reb: 7, ast: 0, rec: 1 } }] },
+  { juego: 3, mvp: 7, rival: "Sivar Sports Academy 16F", marcador: "26 - 27", linea: { pts: 8, reb: 9, ast: 0, rec: 1, ef: 13 }, podio: [{ num: 7, ef: 13 }, { num: 77, ef: 7, linea: { pts: 6, reb: 8, ast: 1, rec: 1 } }, { num: 30, ef: 3, linea: { pts: 2, reb: 3, ast: 1, rec: 0 } }] },
+  { juego: 4, mvp: 77, rival: "Santa Tecla Imdels 16F", marcador: "57 - 22", linea: { pts: 10, reb: 5, ast: 5, rec: 3, ef: 20 }, podio: [{ num: 77, ef: 20 }, { num: 7, ef: 14, linea: { pts: 11, reb: 2, ast: 0, rec: 4 } }, { num: 30, ef: 12, linea: { pts: 6, reb: 4, ast: 2, rec: 1 } }] },
+  { juego: 5, mvp: 11, rival: "Caps 16F", marcador: "87 - 16", linea: { pts: 18, reb: 2, ast: 3, rec: 7, ef: 28 }, podio: [{ num: 11, ef: 28 }, { num: 77, ef: 28, linea: { pts: 17, reb: 2, ast: 8, rec: 5 } }, { num: 4, ef: 27, linea: { pts: 18, reb: 4, ast: 7, rec: 6 } }] },
   { juego: 6, mvp: 30, rival: "Fusalmo 16F", marcador: "29 - 20", linea: { pts: 8, reb: 2, ast: 0, rec: 0, ef: 10 }, podio: [{ num: 30, ef: 10 }, { num: 4, ef: 9 }, { num: 7, ef: 7 }] },
   { juego: 7, mvp: 4, rival: "On Fire 16F", marcador: "62 - 9", linea: { pts: 13, reb: 7, ast: 2, rec: 5, ef: 21 }, podio: [{ num: 4, ef: 21 }, { num: 77, ef: 17, linea: { pts: 14, reb: 5, ast: 1, rec: 2 } }, { num: 11, ef: 16, linea: { pts: 6, reb: 6, ast: 2, rec: 5 } }] },
   { juego: 8, mvp: 4, rival: "Masferrer 16F", marcador: "48 - 57", linea: { pts: 14, reb: 6, ast: 5, rec: 4, ef: 16 }, podio: [{ num: 4, ef: 16 }, { num: 11, ef: 12, linea: { pts: 10, reb: 3, ast: 3, rec: 3 } }, { num: 30, ef: 8, linea: { pts: 7, reb: 2, ast: 1, rec: 1 } }] }

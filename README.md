@@ -206,3 +206,4 @@ python3 -m http.server 8000
 
 - Capa de pulido (assets/css/wow.css + assets/js/wow.js): portada con abanico de cartas que rotan, cartas raras con brillo y etiqueta MVP, rail de secciones, menu con enlace activo. Solo Capitalinas por ahora; copiar a Salvadoreñas y Fusalmo si gusta.
 - Portada tipo baraja (la carta de adelante pasa al fondo), entrada más rápida, brillo de las cartas raras suave y la historia ahora indica el puesto en el equipo y a quién se parece su juego.
+- Agregados los juegos 1 al 5 (MVP y podio de cada uno). En el juego 5 hubo empate de eficiencia (28) entre Fátima y Fiorella; MVP Fátima por más puntos.
