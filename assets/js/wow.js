@@ -37,9 +37,12 @@
       } else old.style.zIndex = 1;
       setTimeout(function () { busy = false; }, 980);
     };
-    fl.addEventListener("pointerenter", function () { hover = true; }); fl.addEventListener("pointerleave", function () { hover = false; });
-    if (window.IntersectionObserver) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: .2 }).observe(fl);
-    if (!reduce) setInterval(function () { if (!hover && visible && !document.hidden && !els[p].classList.contains("touch-on")) next(); }, 4200);
+    fl.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hover = true; }); fl.addEventListener("pointerleave", function () { hover = false; });
+    if (window.IntersectionObserver) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: .1 }).observe(fl); 
+    var sx = null;
+    fl.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    fl.addEventListener("touchend", function (e) { if (sx != null && Math.abs(e.changedTouches[0].clientX - sx) > 40) next(); sx = null; }, { passive: true });
+    setInterval(function () { if (!hover && visible && !document.hidden) next(); }, 3800);
   }
 
   /* Rail de secciones y enlace activo del menú (cuando ya existen todas las secciones) */
