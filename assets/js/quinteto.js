@@ -1,7 +1,7 @@
 /* © 2026 chuzin29. Armá tu quinteto: elige 5 jugadoras y mira cómo rinden juntas. */
 (function () {
   "use strict";
-  var J = window.JUGADORAS || [], EQ = window.EQUIPO || {}; if (J.length < 5) return;
+  var J = window.JUGADORAS || [], EQ = window.EQUIPO || {}, G = EQ.genero !== "m"; if (J.length < 5) return;
   var anchor = document.getElementById("equipo"); if (!anchor) return;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
@@ -10,10 +10,10 @@
   var best = M.map(function (m) { return J.map(m[2]).sort(function (a, b) { return b - a; }).slice(0, 5).reduce(function (a, b) { return a + b; }, 0) || 1; });
   var sel = [];
   var sec = document.createElement("section"); sec.id = "quinteto"; sec.className = "wrap block qn";
-  sec.innerHTML = '<span class="eyebrow">Juega al entrenador</span><h2>Arma tu quinteto.</h2><p class="qn-lead">Elige cinco jugadoras y mira qué tan fuertes son juntas.</p>' +
+  sec.innerHTML = '<span class="eyebrow">Juega al entrenador</span><h2>Arma tu quinteto.</h2><p class="qn-lead">Elige cinco '+(G?"jugadoras":"jugadores")+' y mira qué tan fuertes son juntas.</p>' +
     '<div class="qn-grid"><div class="qn-court" id="qnCourt"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="98" height="98" rx="3"/><rect x="33" y="1" width="34" height="38"/><circle cx="50" cy="39" r="12"/><path d="M12 1v26a38 38 0 0 0 76 0V1"/><circle cx="50" cy="9" r="2.6"/><path d="M42 6h16"/></svg></div>' +
     '<div class="qn-side"><div class="qn-res" id="qnRes"></div><div class="qn-act"><button type="button" class="pill ghost" id="qnBest">Mejor quinteto</button><button type="button" class="pill ghost" id="qnRand">Al azar</button><button type="button" class="pill ghost" id="qnClr">Limpiar</button><button type="button" class="pill" id="qnLink">Copiar mi quinteto</button></div></div></div>' +
-    '<ul class="qn-pool" id="qnPool" aria-label="Jugadoras disponibles"></ul><p class="qn-toast" id="qnToast" role="status"></p>';
+    '<ul class="qn-pool" id="qnPool" aria-label="'+(G?"Jugadoras":"Jugadores")+' disponibles"></ul><p class="qn-toast" id="qnToast" role="status"></p>';
   anchor.parentNode.insertBefore(sec, anchor);
   var court = sec.querySelector("#qnCourt"), pool = sec.querySelector("#qnPool"), res = sec.querySelector("#qnRes"), toast = sec.querySelector("#qnToast");
   function face(j, cls) { return j.foto ? '<img class="' + cls + '" src="' + esc(j.foto) + '" alt="" loading="lazy" style="object-position:' + esc(j.enc || "50% 20%") + '">' : '<span class="' + cls + ' qn-ini">' + esc((j.nombre[0] || "") + (j.apellido[0] || "")) + "</span>"; }
