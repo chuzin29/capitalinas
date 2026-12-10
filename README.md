@@ -203,3 +203,5 @@ python3 -m http.server 8000
 - Duos: ahora incluye tapones y "mejor duo por categoria" (anotacion, rebotes, pase, defensa). Fusalmo usa jugadores/jugadoras segun el equipo.
 
 - Juego 8 (Capitalinas 48-57 Masferrer 16F): estadisticas sumadas, MVP Camila (Ef 16). TL% estimado. La columna PER de FESABAL son juegos perdidos: ahora se muestra como "Juegos perdidos".
+
+- Capa de pulido (assets/css/wow.css + assets/js/wow.js): portada con abanico de cartas que rotan, cartas raras con brillo y etiqueta MVP, rail de secciones, menu con enlace activo. Solo Capitalinas por ahora; copiar a Salvadoreñas y Fusalmo si gusta.
