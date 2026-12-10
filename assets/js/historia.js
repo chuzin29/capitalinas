@@ -74,7 +74,6 @@
     var c = [["ppp", "en puntos"], ["rpp", "en rebotes"], ["app", "en asistencias"], ["rop", "en robos"]], best = null;
     c.forEach(function (q) { var v = j.stats[q[0]]; if (!v) return; var r = 1 + J.filter(function (z) { return (z.stats[q[0]] || 0) > v; }).length; if (r <= 3 && (!best || r < best.r)) best = { r: r, t: q[1] }; });
     var out = best ? (best.r === 1 ? "Líder " : best.r + ".ª ") + best.t + " del equipo" : "";
-    try { var p = window.PARECIDO && window.PARECIDO(j), n = p && (p.wnba || p.nba); n = n && (n.nombre || n.name); if (n) out += (out ? "\n" : "") + "Se parece a " + n; } catch (e) {}
     return out;
   }
   function pie(c, W, y, sub) {
