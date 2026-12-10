@@ -205,3 +205,4 @@ python3 -m http.server 8000
 - Juego 8 (Capitalinas 48-57 Masferrer 16F): estadisticas sumadas, MVP Camila (Ef 16). TL% estimado. La columna PER de FESABAL son juegos perdidos: ahora se muestra como "Juegos perdidos".
 
 - Capa de pulido (assets/css/wow.css + assets/js/wow.js): portada con abanico de cartas que rotan, cartas raras con brillo y etiqueta MVP, rail de secciones, menu con enlace activo. Solo Capitalinas por ahora; copiar a Salvadoreñas y Fusalmo si gusta.
+- Portada tipo baraja (la carta de adelante pasa al fondo), entrada más rápida, brillo de las cartas raras suave y la historia ahora indica el puesto en el equipo y a quién se parece su juego.

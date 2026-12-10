@@ -15,23 +15,31 @@
   });
   if (window.IntersectionObserver) { var io = new IntersectionObserver(function (en) { en.forEach(function (e) { e.target.classList.toggle("in-view", e.isIntersecting); }); }, { rootMargin: "80px" }); $$("#cards .card").forEach(function (c) { io.observe(c); }); }
 
-  /* Portada en abanico */
+  /* Portada: baraja. La carta de adelante pasa sola al fondo y la siguiente sube */
   var hero = $("#heroCard"), fl = hero && hero.closest(".float");
   if (hero && fl && J.length > 2) {
     var order = J.map(function (j, i) { return i; }).filter(function (i) { return J[i].foto || J[i].accion; }).sort(function (a, b) { return (J[b].stats.ppp || 0) - (J[a].stats.ppp || 0); }).slice(0, 5);
     if (order.length < 3) order = J.map(function (j, i) { return i; }).slice(0, 5);
-    var n = order.length, p = 0, b = document.createElement("article"), c = document.createElement("article");
-    b.className = "card hero-card fan-b"; c.className = "card hero-card fan-c"; [b, c].forEach(function (x) { x.setAttribute("aria-hidden", "true"); x.tabIndex = -1; });
-    fl.classList.add("fan"); hero.classList.add("hero-front"); fl.insertBefore(c, hero); fl.insertBefore(b, hero);
+    var n = order.length, p = 0, els = [hero];
+    for (var k = 1; k < n; k++) { var a = document.createElement("article"); a.className = "card hero-card deck-c"; a.tabIndex = -1; fl.appendChild(a); els.push(a); }
+    hero.classList.add("deck-c"); fl.classList.add("fan");
+    els.forEach(function (el, k) { CAP.mount(el, J[order[k]], order[k]); });
     var dots = document.createElement("div"); dots.className = "hero-dots"; dots.setAttribute("aria-hidden", "true"); dots.innerHTML = order.map(function () { return "<i></i>"; }).join(""); fl.parentNode.appendChild(dots);
-    var render = function () { var q = function (k) { return order[(p + k) % n]; }; CAP.mount(hero, J[q(0)], q(0)); CAP.mount(b, J[q(1)], q(1)); CAP.mount(c, J[q(2)], q(2)); $$("i", dots).forEach(function (d, k) { d.classList.toggle("on", k === p); }); };
-    render();
+    var place = function () { els.forEach(function (el, k) { var s = (k - p + n) % n; el.dataset.slot = s < 3 ? s : "h"; el.style.zIndex = n - s; el.setAttribute("aria-hidden", s ? "true" : "false"); el.tabIndex = s ? -1 : 0; }); $$("i", dots).forEach(function (d, k) { d.classList.toggle("on", k === p); }); };
+    place();
     var busy = false, hover = false, visible = true;
-    var next = function () { if (busy) return; busy = true; fl.classList.add("out"); setTimeout(function () { p = (p + 1) % n; fl.classList.add("nox"); render(); fl.classList.remove("out"); fl.classList.add("in"); setTimeout(function () { fl.classList.remove("in", "nox"); busy = false; }, 750); }, reduce ? 0 : 480); };
+    var next = function () {
+      if (busy) return; busy = true; var old = els[p]; p = (p + 1) % n; place();
+      old.style.zIndex = n + 2;
+      if (old.animate && !reduce) {
+        old.animate([{ transform: "translate(0,0) rotate(0)", offset: 0 }, { transform: "translate(-64%,2%) rotate(-13deg)", offset: .42 }, { transform: "translate(-64%,2%) rotate(-13deg)", offset: .5 }, { transform: "translate(0,9%) scale(.84)", opacity: 0, offset: 1 }], { duration: 950, easing: "cubic-bezier(.5,0,.2,1)" });
+        setTimeout(function () { old.style.zIndex = 1; }, 470);
+      } else old.style.zIndex = 1;
+      setTimeout(function () { busy = false; }, 980);
+    };
     fl.addEventListener("pointerenter", function () { hover = true; }); fl.addEventListener("pointerleave", function () { hover = false; });
     if (window.IntersectionObserver) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: .2 }).observe(fl);
-    if (!reduce) setInterval(function () { if (!hover && visible && !document.hidden && !hero.classList.contains("touch-on")) next(); }, 4800);
-    dots.style.cursor = "default";
+    if (!reduce) setInterval(function () { if (!hover && visible && !document.hidden && !els[p].classList.contains("touch-on")) next(); }, 4200);
   }
 
   /* Rail de secciones y enlace activo del menú (cuando ya existen todas las secciones) */

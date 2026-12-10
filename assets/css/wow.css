@@ -1,39 +1,20 @@
 /* © 2026 chuzin29. Capa de pulido: portada en abanico, cartas raras, rail de secciones. Usa solo las variables de color del tema. */
 
 /* ---------- Cartas con acabado de edición rara ---------- */
-.card .face { box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), inset 0 0 26px rgba(255,255,255,.07); }
-.foil { mix-blend-mode: color-dodge; opacity: .1;
-  background:
-    radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.55), transparent 42%),
-    linear-gradient(115deg, transparent 18%, hsl(var(--primary) / .75) 34%, rgba(255,255,255,.7) 46%, hsl(var(--aura) / .8) 54%, hsl(var(--accent) / .7) 64%, transparent 80%);
-  background-size: 100% 100%, 240% 240%;
-  background-position: 0 0, calc(var(--mx, 50%) + var(--sy, 0%)) calc(var(--my, 50%) + var(--sy, 0%)); }
-.foil::after { content: ""; position: absolute; inset: 0; opacity: .55; mix-blend-mode: overlay;
-  background: repeating-linear-gradient(60deg, rgba(255,255,255,.0) 0 5px, rgba(255,255,255,.28) 6px 7px), radial-gradient(circle at 30% 20%, #fff 0 1px, transparent 2px) 0 0 / 22px 22px;
-  -webkit-mask: linear-gradient(115deg, transparent calc(var(--mx, 50%) - 30%), #000 var(--mx, 50%), transparent calc(var(--mx, 50%) + 30%)); mask: linear-gradient(115deg, transparent calc(var(--mx, 50%) - 30%), #000 var(--mx, 50%), transparent calc(var(--mx, 50%) + 30%)); }
-.card:hover .foil, .card.touch-on .foil { opacity: .6; }
-.card.rare .foil { opacity: .3; } .card.rare:hover .foil, .card.rare.touch-on .foil { opacity: .8; }
-.card.rare .face { box-shadow: inset 0 0 0 1.5px hsl(var(--primary) / .9), inset 0 0 0 4px rgba(255,255,255,.12), inset 0 0 34px hsl(var(--primary) / .28); }
+.card.rare .foil { opacity: .22; } .card.rare:hover .foil, .card.rare.touch-on .foil { opacity: .7; }
+.card.rare .face { box-shadow: inset 0 0 0 1.5px hsl(var(--primary) / .9), inset 0 0 22px hsl(var(--primary) / .22); }
 .rare-tag { position: absolute; top: 9px; right: 9px; z-index: 4; display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px 4px 7px; border-radius: 999px; font: 800 .68rem/1 "Instrument Sans", system-ui, sans-serif; letter-spacing: .02em; color: hsl(var(--primary-foreground)); background: linear-gradient(120deg, hsl(var(--primary)), hsl(var(--aura))); box-shadow: 0 6px 16px -6px hsl(var(--primary) / .9); pointer-events: none; }
 .rare-tag svg { width: 11px; height: 11px; }
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.lite) .card.in-view .foil, html:not(.lite) .card.rare .foil { animation: foilDrift 7s ease-in-out infinite alternate; }
-  .rare-tag { animation: tagGlow 2.6s ease-in-out infinite alternate; }
-}
-@keyframes foilDrift { from { --sy: 0%; background-position: 0 0, 10% 20%; } to { background-position: 0 0, 90% 80%; } }
+@media (prefers-reduced-motion: no-preference) { .rare-tag { animation: tagGlow 2.6s ease-in-out infinite alternate; } }
 @keyframes tagGlow { to { box-shadow: 0 6px 22px -2px hsl(var(--primary) / 1); } }
 
 /* ---------- Portada: texto a la izquierda, abanico de cartas a la derecha ---------- */
-.float.fan { position: relative; width: min(66vw, 300px); aspect-ratio: 5 / 7; margin: 0 auto; animation: none; transform-style: preserve-3d; }
-.fan .hero-card { position: absolute; inset: 0; width: 100%; max-width: none; transition: transform .8s var(--spring), opacity .6s, filter .6s; }
-.fan .fan-b { transform: translate(24%, 5%) rotate(9deg) scale(.93); filter: brightness(.62) saturate(.9); pointer-events: none; }
-.fan .fan-c { transform: translate(-24%, 7%) rotate(-9deg) scale(.88); filter: brightness(.5) saturate(.85); pointer-events: none; }
-.fan .hero-front { z-index: 2; }
-.fan.out .hero-front { transform: translate(-60%, -4%) rotate(-16deg); opacity: 0; transition-duration: .5s; }
-.fan.out .fan-b { transform: translate(0, 0) rotate(0) scale(1); filter: none; }
-.fan.out .fan-c { transform: translate(24%, 5%) rotate(9deg) scale(.93); filter: brightness(.62); }
-.fan.in .hero-front { animation: fanIn .7s var(--spring) backwards; }
-@keyframes fanIn { from { transform: translate(40%, 6%) rotate(14deg) scale(.9); opacity: 0; } }
+.float.fan { position: relative; width: min(66vw, 300px); aspect-ratio: 5 / 7; margin: 0 auto; animation: none; }
+.fan .deck-c { position: absolute; inset: 0; width: 100%; max-width: none; transform-origin: 50% 90%; transition: transform .8s var(--spring), opacity .6s, filter .6s; }
+.fan .deck-c[data-slot="0"] { transform: none; }
+.fan .deck-c[data-slot="1"] { transform: translate(24%, 5%) rotate(9deg) scale(.93); filter: brightness(.62) saturate(.9); pointer-events: none; }
+.fan .deck-c[data-slot="2"] { transform: translate(-24%, 7%) rotate(-9deg) scale(.88); filter: brightness(.5) saturate(.85); pointer-events: none; }
+.fan .deck-c[data-slot="h"] { transform: translate(0, 9%) scale(.84); opacity: 0; pointer-events: none; }
 .hero-dots { display: flex; gap: 8px; justify-content: center; margin-top: 26px; }
 .hero-dots i { width: 7px; height: 7px; border-radius: 99px; background: hsl(var(--line)); transition: width .4s var(--spring), background .3s; }
 .hero-dots i.on { width: 24px; background: hsl(var(--primary)); }
@@ -67,7 +48,10 @@ html[data-theme="light"] .block::before { background: radial-gradient(closest-si
 html[data-theme="light"] .num-tile b { background: linear-gradient(180deg, hsl(var(--primary)), hsl(var(--aura))); -webkit-background-clip: text; background-clip: text; }
 .pill, .stretch-btn { transition: transform .25s var(--spring), box-shadow .25s; } .pill:active, .stretch-btn:active { transform: scale(.96); }
 .tile { transition: transform .4s var(--spring), border-color .3s, box-shadow .4s; } @media (hover: hover) { .tile:hover { transform: translateY(-6px); border-color: hsl(var(--primary) / .6); box-shadow: 0 22px 40px -22px hsl(var(--primary) / .55); } }
-@media (prefers-reduced-motion: reduce) { .fan .hero-card, .fan.in .hero-front { animation: none; transition: none; } }
-.lite .foil, .lite .foil::after { animation: none !important; } .lite .foil::after { display: none; }
-@media (max-width: 600px) { .fan .fan-b { transform: translate(16%, 4%) rotate(7deg) scale(.94); } .fan .fan-c { transform: translate(-16%, 5%) rotate(-7deg) scale(.9); } .fan.out .fan-c { transform: translate(16%, 4%) rotate(7deg) scale(.94); } }
+@media (prefers-reduced-motion: reduce) { .fan .deck-c { transition: none; } }
+@media (max-width: 600px) { .fan .deck-c[data-slot="1"] { transform: translate(16%, 4%) rotate(7deg) scale(.94); } .fan .deck-c[data-slot="2"] { transform: translate(-16%, 5%) rotate(-7deg) scale(.9); } }
 body { overflow-x: clip; }
+
+/* Entrada más rápida: la presentación y la portada ya no hacen esperar */
+.intro { animation-delay: .5s; animation-duration: .6s; } .intro::after { animation-duration: .5s; } .intro img { animation-duration: .6s; }
+.hero h1 .w { animation-delay: calc(var(--k) * .07s + .5s); } .hero .eyebrow, .hero .lead, .hero-actions { animation-delay: .55s; }
