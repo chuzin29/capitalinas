@@ -209,3 +209,4 @@ python3 -m http.server 8000
 - Agregados los juegos 1 al 5 (MVP y podio de cada uno). En el juego 5 hubo empate de eficiencia (28) entre Fátima y Fiorella; MVP Fátima por más puntos.
 - Nueva sección 'Las MVP de la temporada' (podio de 5) y 'Arma tu quinteto' disponible en las tres páginas.
 - MVP de la temporada rediseñada: nota de impacto (eficiencia, aporte al equipo y reconocimientos), razones, barras de aporte y juego a juego.
+- Compartir como MVP de la temporada (botón en la sección y opción al compartir tarjeta) e imágenes para historias con números y apellidos cromados.
