@@ -61,7 +61,7 @@
         '<div class="tr">CAPITALINAS</div>' +
         '<div class="txt"><span class="fn">' + esc(j.nombre) + '</span><span class="x3d ln" data-t="' + ap + '" style="font-size:' + fs + 'cqw">' + ap + "</span>" + num + "</div>" +
         '<div class="role"><i></i>' + (rol === "Capitana" ? CROWN : "") + "<b>" + esc(rol) + "</b><i></i></div>" +
-        '<div class="bl">CAPITALINAS<br><small>BASKETBALL CLUB</small></div><div class="br">Juntas Somos Más</div>' +
+        '<div class="bl">CAPITALINAS<br><small>BASKETBALL CLUB</small></div><div class="br">U16 Femenina</div>' +
         '<div class="foil"></div></div>' +
       '<div class="face back"><div class="bgc">' + STRK + '<div class="shade"></div></div>' +
         '<div class="bk"><img class="logo-s" src="assets/logo.png" alt="" draggable="false"><small>' + esc(E.temporada) + '</small><span class="fn">' + esc(j.nombre) + '</span><span class="x3d ln" data-t="' + ap + '">' + ap + '</span>' +
