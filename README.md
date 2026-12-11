@@ -208,3 +208,4 @@ python3 -m http.server 8000
 - Portada tipo baraja (la carta de adelante pasa al fondo), entrada más rápida, brillo de las cartas raras suave y la historia ahora indica el puesto en el equipo y a quién se parece su juego.
 - Agregados los juegos 1 al 5 (MVP y podio de cada uno). En el juego 5 hubo empate de eficiencia (28) entre Fátima y Fiorella; MVP Fátima por más puntos.
 - Nueva sección 'Las MVP de la temporada' (podio de 5) y 'Arma tu quinteto' disponible en las tres páginas.
+- MVP de la temporada rediseñada: nota de impacto (eficiencia, aporte al equipo y reconocimientos), razones, barras de aporte y juego a juego.
