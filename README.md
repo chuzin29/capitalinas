@@ -213,3 +213,4 @@ python3 -m http.server 8000
 - Calendario con próximo juego, cuenta regresiva, récord y resultados.
 - Nuevos: comparador frente a frente (gráfica de radar) y logros en el perfil de cada jugador.
 - Juego 9 (Capitalinas 41-49 Gorillaz, 12 dic): MVP Fátima #11 (Ef 18); estadísticas, frases y calendario actualizados.
+- Juego 8 vs Masferrer contado como victoria por default (rival sin las 8 jugadoras mínimas); récord y racha corregidos.

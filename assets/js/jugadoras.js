@@ -64,6 +64,6 @@ window.CALENDARIO = [
   { juego: 5, fecha: "2026-11-15", rival: "Caps", a: 87, b: 16 },
   { juego: 6, fecha: "2026-11-22", rival: "Fusalmo", a: 29, b: 20, local: true },
   { juego: 7, fecha: "2026-11-29", rival: "On Fire", a: 62, b: 9, local: true },
-  { juego: 8, fecha: "2026-12-06", rival: "Masferrer", a: 48, b: 57, local: true },
+  { juego: 8, fecha: "2026-12-06", rival: "Masferrer", a: 48, b: 57, def: true, local: true },
   { juego: 9, fecha: "2026-12-12", rival: "Gorillaz", a: 41, b: 49, local: true }
 ];
