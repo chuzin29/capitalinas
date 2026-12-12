@@ -212,3 +212,4 @@ python3 -m http.server 8000
 - Compartir como MVP de la temporada (botón en la sección y opción al compartir tarjeta) e imágenes para historias con números y apellidos cromados.
 - Calendario con próximo juego, cuenta regresiva, récord y resultados.
 - Nuevos: comparador frente a frente (gráfica de radar) y logros en el perfil de cada jugador.
+- Juego 9 (Capitalinas 41-49 Gorillaz, 12 dic): MVP Fátima #11 (Ef 18); estadísticas, frases y calendario actualizados.
